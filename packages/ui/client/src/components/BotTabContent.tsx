@@ -15,10 +15,10 @@ interface BotTabContentProps {
 
 export function BotTabContent({ bot, orders, positions, prices, onEditBot, onDeleteBot, onToggleBot, onExitPosition, onClearBotState }: BotTabContentProps) {
   const market = getMarketForSymbol(bot.symbol);
-  const pl = calculateBotPL(bot.symbol, orders, positions);
-  const botPositions = getBotPositions(bot.symbol, positions);
-  const botOrders = getBotOrders(bot.symbol, orders).filter(o => o.status?.toLowerCase() === 'filled');
-  const trades = groupOrdersIntoTrades(bot.symbol, orders, positions);
+  const pl = calculateBotPL(bot, orders, positions);
+  const botPositions = getBotPositions(bot, positions);
+  const botOrders = getBotOrders(bot, orders).filter(o => o.status?.toLowerCase() === 'filled');
+  const trades = groupOrdersIntoTrades(bot, orders, positions);
   const strategyName = bot.customStrategy?.name || bot.strategy || '-';
   const interval = bot.customStrategy?.interval || '1m';
   const params = bot.parameters || bot.customStrategy?.parameters || {};

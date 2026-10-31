@@ -24,7 +24,7 @@ export async function processPaperBuyFill(
   });
 
   const existingPos = await prisma.tradingPosition.findFirst({
-    where: { accountId, symbol: order.symbol },
+    where: { accountId, symbol: order.symbol, botId: order.botId },
   });
 
   if (existingPos) {
@@ -49,6 +49,7 @@ export async function processPaperBuyFill(
         qty: order.qty,
         entryPrice: fillPrice,
         marketPrice: fillPrice,
+        botId: order.botId,
       },
     });
   }
@@ -63,7 +64,7 @@ export async function processPaperSellFill(
   dbOrderId: string
 ): Promise<void> {
   const existingPos = await prisma.tradingPosition.findFirst({
-    where: { accountId, symbol: order.symbol },
+    where: { accountId, symbol: order.symbol, botId: order.botId },
   });
 
   await prisma.tradingAccount.update({
@@ -93,6 +94,7 @@ export async function processPaperSellFill(
         qty: -order.qty,
         entryPrice: fillPrice,
         marketPrice: fillPrice,
+        botId: order.botId,
       },
     });
   }

@@ -1974,6 +1974,46 @@ export namespace Prisma {
 
 
   /**
+   * Count Type TradingBotCountOutputType
+   */
+
+  export type TradingBotCountOutputType = {
+    orders: number
+    positions: number
+  }
+
+  export type TradingBotCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    orders?: boolean | TradingBotCountOutputTypeCountOrdersArgs
+    positions?: boolean | TradingBotCountOutputTypeCountPositionsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * TradingBotCountOutputType without action
+   */
+  export type TradingBotCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TradingBotCountOutputType
+     */
+    select?: TradingBotCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * TradingBotCountOutputType without action
+   */
+  export type TradingBotCountOutputTypeCountOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TradingOrderWhereInput
+  }
+
+  /**
+   * TradingBotCountOutputType without action
+   */
+  export type TradingBotCountOutputTypeCountPositionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TradingPositionWhereInput
+  }
+
+
+  /**
    * Count Type AllocationSessionCountOutputType
    */
 
@@ -8797,6 +8837,7 @@ export namespace Prisma {
     commission: number | null
     createdAt: Date | null
     updatedAt: Date | null
+    botId: string | null
   }
 
   export type TradingOrderMaxAggregateOutputType = {
@@ -8812,6 +8853,7 @@ export namespace Prisma {
     commission: number | null
     createdAt: Date | null
     updatedAt: Date | null
+    botId: string | null
   }
 
   export type TradingOrderCountAggregateOutputType = {
@@ -8827,6 +8869,7 @@ export namespace Prisma {
     commission: number
     createdAt: number
     updatedAt: number
+    botId: number
     _all: number
   }
 
@@ -8858,6 +8901,7 @@ export namespace Prisma {
     commission?: true
     createdAt?: true
     updatedAt?: true
+    botId?: true
   }
 
   export type TradingOrderMaxAggregateInputType = {
@@ -8873,6 +8917,7 @@ export namespace Prisma {
     commission?: true
     createdAt?: true
     updatedAt?: true
+    botId?: true
   }
 
   export type TradingOrderCountAggregateInputType = {
@@ -8888,6 +8933,7 @@ export namespace Prisma {
     commission?: true
     createdAt?: true
     updatedAt?: true
+    botId?: true
     _all?: true
   }
 
@@ -8990,6 +9036,7 @@ export namespace Prisma {
     commission: number
     createdAt: Date
     updatedAt: Date
+    botId: string | null
     _count: TradingOrderCountAggregateOutputType | null
     _avg: TradingOrderAvgAggregateOutputType | null
     _sum: TradingOrderSumAggregateOutputType | null
@@ -9024,6 +9071,8 @@ export namespace Prisma {
     commission?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    botId?: boolean
+    bot?: boolean | TradingOrder$botArgs<ExtArgs>
     account?: boolean | TradingAccountDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["tradingOrder"]>
 
@@ -9040,6 +9089,8 @@ export namespace Prisma {
     commission?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    botId?: boolean
+    bot?: boolean | TradingOrder$botArgs<ExtArgs>
     account?: boolean | TradingAccountDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["tradingOrder"]>
 
@@ -9056,6 +9107,8 @@ export namespace Prisma {
     commission?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    botId?: boolean
+    bot?: boolean | TradingOrder$botArgs<ExtArgs>
     account?: boolean | TradingAccountDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["tradingOrder"]>
 
@@ -9072,22 +9125,27 @@ export namespace Prisma {
     commission?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    botId?: boolean
   }
 
-  export type TradingOrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "accountId" | "symbol" | "qty" | "side" | "type" | "price" | "status" | "filledPrice" | "commission" | "createdAt" | "updatedAt", ExtArgs["result"]["tradingOrder"]>
+  export type TradingOrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "accountId" | "symbol" | "qty" | "side" | "type" | "price" | "status" | "filledPrice" | "commission" | "createdAt" | "updatedAt" | "botId", ExtArgs["result"]["tradingOrder"]>
   export type TradingOrderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    bot?: boolean | TradingOrder$botArgs<ExtArgs>
     account?: boolean | TradingAccountDefaultArgs<ExtArgs>
   }
   export type TradingOrderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    bot?: boolean | TradingOrder$botArgs<ExtArgs>
     account?: boolean | TradingAccountDefaultArgs<ExtArgs>
   }
   export type TradingOrderIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    bot?: boolean | TradingOrder$botArgs<ExtArgs>
     account?: boolean | TradingAccountDefaultArgs<ExtArgs>
   }
 
   export type $TradingOrderPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "TradingOrder"
     objects: {
+      bot: Prisma.$TradingBotPayload<ExtArgs> | null
       account: Prisma.$TradingAccountPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -9103,6 +9161,7 @@ export namespace Prisma {
       commission: number
       createdAt: Date
       updatedAt: Date
+      botId: string | null
     }, ExtArgs["result"]["tradingOrder"]>
     composites: {}
   }
@@ -9497,6 +9556,7 @@ export namespace Prisma {
    */
   export interface Prisma__TradingOrderClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    bot<T extends TradingOrder$botArgs<ExtArgs> = {}>(args?: Subset<T, TradingOrder$botArgs<ExtArgs>>): Prisma__TradingBotClient<$Result.GetResult<Prisma.$TradingBotPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     account<T extends TradingAccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TradingAccountDefaultArgs<ExtArgs>>): Prisma__TradingAccountClient<$Result.GetResult<Prisma.$TradingAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -9539,6 +9599,7 @@ export namespace Prisma {
     readonly commission: FieldRef<"TradingOrder", 'Float'>
     readonly createdAt: FieldRef<"TradingOrder", 'DateTime'>
     readonly updatedAt: FieldRef<"TradingOrder", 'DateTime'>
+    readonly botId: FieldRef<"TradingOrder", 'String'>
   }
     
 
@@ -9940,6 +10001,25 @@ export namespace Prisma {
   }
 
   /**
+   * TradingOrder.bot
+   */
+  export type TradingOrder$botArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TradingBot
+     */
+    select?: TradingBotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TradingBot
+     */
+    omit?: TradingBotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TradingBotInclude<ExtArgs> | null
+    where?: TradingBotWhereInput
+  }
+
+  /**
    * TradingOrder without action
    */
   export type TradingOrderDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9990,6 +10070,7 @@ export namespace Prisma {
     entryPrice: number | null
     marketPrice: number | null
     updatedAt: Date | null
+    botId: string | null
   }
 
   export type TradingPositionMaxAggregateOutputType = {
@@ -10000,6 +10081,7 @@ export namespace Prisma {
     entryPrice: number | null
     marketPrice: number | null
     updatedAt: Date | null
+    botId: string | null
   }
 
   export type TradingPositionCountAggregateOutputType = {
@@ -10010,6 +10092,7 @@ export namespace Prisma {
     entryPrice: number
     marketPrice: number
     updatedAt: number
+    botId: number
     _all: number
   }
 
@@ -10034,6 +10117,7 @@ export namespace Prisma {
     entryPrice?: true
     marketPrice?: true
     updatedAt?: true
+    botId?: true
   }
 
   export type TradingPositionMaxAggregateInputType = {
@@ -10044,6 +10128,7 @@ export namespace Prisma {
     entryPrice?: true
     marketPrice?: true
     updatedAt?: true
+    botId?: true
   }
 
   export type TradingPositionCountAggregateInputType = {
@@ -10054,6 +10139,7 @@ export namespace Prisma {
     entryPrice?: true
     marketPrice?: true
     updatedAt?: true
+    botId?: true
     _all?: true
   }
 
@@ -10151,6 +10237,7 @@ export namespace Prisma {
     entryPrice: number
     marketPrice: number
     updatedAt: Date
+    botId: string | null
     _count: TradingPositionCountAggregateOutputType | null
     _avg: TradingPositionAvgAggregateOutputType | null
     _sum: TradingPositionSumAggregateOutputType | null
@@ -10180,6 +10267,8 @@ export namespace Prisma {
     entryPrice?: boolean
     marketPrice?: boolean
     updatedAt?: boolean
+    botId?: boolean
+    bot?: boolean | TradingPosition$botArgs<ExtArgs>
     account?: boolean | TradingAccountDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["tradingPosition"]>
 
@@ -10191,6 +10280,8 @@ export namespace Prisma {
     entryPrice?: boolean
     marketPrice?: boolean
     updatedAt?: boolean
+    botId?: boolean
+    bot?: boolean | TradingPosition$botArgs<ExtArgs>
     account?: boolean | TradingAccountDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["tradingPosition"]>
 
@@ -10202,6 +10293,8 @@ export namespace Prisma {
     entryPrice?: boolean
     marketPrice?: boolean
     updatedAt?: boolean
+    botId?: boolean
+    bot?: boolean | TradingPosition$botArgs<ExtArgs>
     account?: boolean | TradingAccountDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["tradingPosition"]>
 
@@ -10213,22 +10306,27 @@ export namespace Prisma {
     entryPrice?: boolean
     marketPrice?: boolean
     updatedAt?: boolean
+    botId?: boolean
   }
 
-  export type TradingPositionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "accountId" | "symbol" | "qty" | "entryPrice" | "marketPrice" | "updatedAt", ExtArgs["result"]["tradingPosition"]>
+  export type TradingPositionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "accountId" | "symbol" | "qty" | "entryPrice" | "marketPrice" | "updatedAt" | "botId", ExtArgs["result"]["tradingPosition"]>
   export type TradingPositionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    bot?: boolean | TradingPosition$botArgs<ExtArgs>
     account?: boolean | TradingAccountDefaultArgs<ExtArgs>
   }
   export type TradingPositionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    bot?: boolean | TradingPosition$botArgs<ExtArgs>
     account?: boolean | TradingAccountDefaultArgs<ExtArgs>
   }
   export type TradingPositionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    bot?: boolean | TradingPosition$botArgs<ExtArgs>
     account?: boolean | TradingAccountDefaultArgs<ExtArgs>
   }
 
   export type $TradingPositionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "TradingPosition"
     objects: {
+      bot: Prisma.$TradingBotPayload<ExtArgs> | null
       account: Prisma.$TradingAccountPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -10239,6 +10337,7 @@ export namespace Prisma {
       entryPrice: number
       marketPrice: number
       updatedAt: Date
+      botId: string | null
     }, ExtArgs["result"]["tradingPosition"]>
     composites: {}
   }
@@ -10633,6 +10732,7 @@ export namespace Prisma {
    */
   export interface Prisma__TradingPositionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    bot<T extends TradingPosition$botArgs<ExtArgs> = {}>(args?: Subset<T, TradingPosition$botArgs<ExtArgs>>): Prisma__TradingBotClient<$Result.GetResult<Prisma.$TradingBotPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     account<T extends TradingAccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TradingAccountDefaultArgs<ExtArgs>>): Prisma__TradingAccountClient<$Result.GetResult<Prisma.$TradingAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -10670,6 +10770,7 @@ export namespace Prisma {
     readonly entryPrice: FieldRef<"TradingPosition", 'Float'>
     readonly marketPrice: FieldRef<"TradingPosition", 'Float'>
     readonly updatedAt: FieldRef<"TradingPosition", 'DateTime'>
+    readonly botId: FieldRef<"TradingPosition", 'String'>
   }
     
 
@@ -11068,6 +11169,25 @@ export namespace Prisma {
      * Limit how many TradingPositions to delete.
      */
     limit?: number
+  }
+
+  /**
+   * TradingPosition.bot
+   */
+  export type TradingPosition$botArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TradingBot
+     */
+    select?: TradingBotSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TradingBot
+     */
+    omit?: TradingBotOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TradingBotInclude<ExtArgs> | null
+    where?: TradingBotWhereInput
   }
 
   /**
@@ -13375,6 +13495,9 @@ export namespace Prisma {
     updatedAt?: boolean
     customStrategy?: boolean | TradingBot$customStrategyArgs<ExtArgs>
     allocationSession?: boolean | TradingBot$allocationSessionArgs<ExtArgs>
+    orders?: boolean | TradingBot$ordersArgs<ExtArgs>
+    positions?: boolean | TradingBot$positionsArgs<ExtArgs>
+    _count?: boolean | TradingBotCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["tradingBot"]>
 
   export type TradingBotSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -13424,6 +13547,9 @@ export namespace Prisma {
   export type TradingBotInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     customStrategy?: boolean | TradingBot$customStrategyArgs<ExtArgs>
     allocationSession?: boolean | TradingBot$allocationSessionArgs<ExtArgs>
+    orders?: boolean | TradingBot$ordersArgs<ExtArgs>
+    positions?: boolean | TradingBot$positionsArgs<ExtArgs>
+    _count?: boolean | TradingBotCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type TradingBotIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     customStrategy?: boolean | TradingBot$customStrategyArgs<ExtArgs>
@@ -13439,6 +13565,8 @@ export namespace Prisma {
     objects: {
       customStrategy: Prisma.$CustomStrategyPayload<ExtArgs> | null
       allocationSession: Prisma.$AllocationSessionPayload<ExtArgs> | null
+      orders: Prisma.$TradingOrderPayload<ExtArgs>[]
+      positions: Prisma.$TradingPositionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -13847,6 +13975,8 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     customStrategy<T extends TradingBot$customStrategyArgs<ExtArgs> = {}>(args?: Subset<T, TradingBot$customStrategyArgs<ExtArgs>>): Prisma__CustomStrategyClient<$Result.GetResult<Prisma.$CustomStrategyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     allocationSession<T extends TradingBot$allocationSessionArgs<ExtArgs> = {}>(args?: Subset<T, TradingBot$allocationSessionArgs<ExtArgs>>): Prisma__AllocationSessionClient<$Result.GetResult<Prisma.$AllocationSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    orders<T extends TradingBot$ordersArgs<ExtArgs> = {}>(args?: Subset<T, TradingBot$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TradingOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    positions<T extends TradingBot$positionsArgs<ExtArgs> = {}>(args?: Subset<T, TradingBot$positionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TradingPositionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -14322,6 +14452,54 @@ export namespace Prisma {
      */
     include?: AllocationSessionInclude<ExtArgs> | null
     where?: AllocationSessionWhereInput
+  }
+
+  /**
+   * TradingBot.orders
+   */
+  export type TradingBot$ordersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TradingOrder
+     */
+    select?: TradingOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TradingOrder
+     */
+    omit?: TradingOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TradingOrderInclude<ExtArgs> | null
+    where?: TradingOrderWhereInput
+    orderBy?: TradingOrderOrderByWithRelationInput | TradingOrderOrderByWithRelationInput[]
+    cursor?: TradingOrderWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TradingOrderScalarFieldEnum | TradingOrderScalarFieldEnum[]
+  }
+
+  /**
+   * TradingBot.positions
+   */
+  export type TradingBot$positionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TradingPosition
+     */
+    select?: TradingPositionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TradingPosition
+     */
+    omit?: TradingPositionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TradingPositionInclude<ExtArgs> | null
+    where?: TradingPositionWhereInput
+    orderBy?: TradingPositionOrderByWithRelationInput | TradingPositionOrderByWithRelationInput[]
+    cursor?: TradingPositionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TradingPositionScalarFieldEnum | TradingPositionScalarFieldEnum[]
   }
 
   /**
@@ -15625,7 +15803,8 @@ export namespace Prisma {
     filledPrice: 'filledPrice',
     commission: 'commission',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    botId: 'botId'
   };
 
   export type TradingOrderScalarFieldEnum = (typeof TradingOrderScalarFieldEnum)[keyof typeof TradingOrderScalarFieldEnum]
@@ -15638,7 +15817,8 @@ export namespace Prisma {
     qty: 'qty',
     entryPrice: 'entryPrice',
     marketPrice: 'marketPrice',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    botId: 'botId'
   };
 
   export type TradingPositionScalarFieldEnum = (typeof TradingPositionScalarFieldEnum)[keyof typeof TradingPositionScalarFieldEnum]
@@ -16246,6 +16426,8 @@ export namespace Prisma {
     commission?: FloatFilter<"TradingOrder"> | number
     createdAt?: DateTimeFilter<"TradingOrder"> | Date | string
     updatedAt?: DateTimeFilter<"TradingOrder"> | Date | string
+    botId?: StringNullableFilter<"TradingOrder"> | string | null
+    bot?: XOR<TradingBotNullableScalarRelationFilter, TradingBotWhereInput> | null
     account?: XOR<TradingAccountScalarRelationFilter, TradingAccountWhereInput>
   }
 
@@ -16262,6 +16444,8 @@ export namespace Prisma {
     commission?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    botId?: SortOrderInput | SortOrder
+    bot?: TradingBotOrderByWithRelationInput
     account?: TradingAccountOrderByWithRelationInput
   }
 
@@ -16281,6 +16465,8 @@ export namespace Prisma {
     commission?: FloatFilter<"TradingOrder"> | number
     createdAt?: DateTimeFilter<"TradingOrder"> | Date | string
     updatedAt?: DateTimeFilter<"TradingOrder"> | Date | string
+    botId?: StringNullableFilter<"TradingOrder"> | string | null
+    bot?: XOR<TradingBotNullableScalarRelationFilter, TradingBotWhereInput> | null
     account?: XOR<TradingAccountScalarRelationFilter, TradingAccountWhereInput>
   }, "id">
 
@@ -16297,6 +16483,7 @@ export namespace Prisma {
     commission?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    botId?: SortOrderInput | SortOrder
     _count?: TradingOrderCountOrderByAggregateInput
     _avg?: TradingOrderAvgOrderByAggregateInput
     _max?: TradingOrderMaxOrderByAggregateInput
@@ -16320,6 +16507,7 @@ export namespace Prisma {
     commission?: FloatWithAggregatesFilter<"TradingOrder"> | number
     createdAt?: DateTimeWithAggregatesFilter<"TradingOrder"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"TradingOrder"> | Date | string
+    botId?: StringNullableWithAggregatesFilter<"TradingOrder"> | string | null
   }
 
   export type TradingPositionWhereInput = {
@@ -16333,6 +16521,8 @@ export namespace Prisma {
     entryPrice?: FloatFilter<"TradingPosition"> | number
     marketPrice?: FloatFilter<"TradingPosition"> | number
     updatedAt?: DateTimeFilter<"TradingPosition"> | Date | string
+    botId?: StringNullableFilter<"TradingPosition"> | string | null
+    bot?: XOR<TradingBotNullableScalarRelationFilter, TradingBotWhereInput> | null
     account?: XOR<TradingAccountScalarRelationFilter, TradingAccountWhereInput>
   }
 
@@ -16344,6 +16534,8 @@ export namespace Prisma {
     entryPrice?: SortOrder
     marketPrice?: SortOrder
     updatedAt?: SortOrder
+    botId?: SortOrderInput | SortOrder
+    bot?: TradingBotOrderByWithRelationInput
     account?: TradingAccountOrderByWithRelationInput
   }
 
@@ -16358,6 +16550,8 @@ export namespace Prisma {
     entryPrice?: FloatFilter<"TradingPosition"> | number
     marketPrice?: FloatFilter<"TradingPosition"> | number
     updatedAt?: DateTimeFilter<"TradingPosition"> | Date | string
+    botId?: StringNullableFilter<"TradingPosition"> | string | null
+    bot?: XOR<TradingBotNullableScalarRelationFilter, TradingBotWhereInput> | null
     account?: XOR<TradingAccountScalarRelationFilter, TradingAccountWhereInput>
   }, "id">
 
@@ -16369,6 +16563,7 @@ export namespace Prisma {
     entryPrice?: SortOrder
     marketPrice?: SortOrder
     updatedAt?: SortOrder
+    botId?: SortOrderInput | SortOrder
     _count?: TradingPositionCountOrderByAggregateInput
     _avg?: TradingPositionAvgOrderByAggregateInput
     _max?: TradingPositionMaxOrderByAggregateInput
@@ -16387,6 +16582,7 @@ export namespace Prisma {
     entryPrice?: FloatWithAggregatesFilter<"TradingPosition"> | number
     marketPrice?: FloatWithAggregatesFilter<"TradingPosition"> | number
     updatedAt?: DateTimeWithAggregatesFilter<"TradingPosition"> | Date | string
+    botId?: StringNullableWithAggregatesFilter<"TradingPosition"> | string | null
   }
 
   export type SystemSettingWhereInput = {
@@ -16517,6 +16713,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"TradingBot"> | Date | string
     customStrategy?: XOR<CustomStrategyNullableScalarRelationFilter, CustomStrategyWhereInput> | null
     allocationSession?: XOR<AllocationSessionNullableScalarRelationFilter, AllocationSessionWhereInput> | null
+    orders?: TradingOrderListRelationFilter
+    positions?: TradingPositionListRelationFilter
   }
 
   export type TradingBotOrderByWithRelationInput = {
@@ -16532,6 +16730,8 @@ export namespace Prisma {
     updatedAt?: SortOrder
     customStrategy?: CustomStrategyOrderByWithRelationInput
     allocationSession?: AllocationSessionOrderByWithRelationInput
+    orders?: TradingOrderOrderByRelationAggregateInput
+    positions?: TradingPositionOrderByRelationAggregateInput
   }
 
   export type TradingBotWhereUniqueInput = Prisma.AtLeast<{
@@ -16550,6 +16750,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"TradingBot"> | Date | string
     customStrategy?: XOR<CustomStrategyNullableScalarRelationFilter, CustomStrategyWhereInput> | null
     allocationSession?: XOR<AllocationSessionNullableScalarRelationFilter, AllocationSessionWhereInput> | null
+    orders?: TradingOrderListRelationFilter
+    positions?: TradingPositionListRelationFilter
   }, "id" | "name">
 
   export type TradingBotOrderByWithAggregationInput = {
@@ -17115,6 +17317,7 @@ export namespace Prisma {
     commission?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    bot?: TradingBotCreateNestedOneWithoutOrdersInput
     account: TradingAccountCreateNestedOneWithoutOrdersInput
   }
 
@@ -17131,6 +17334,7 @@ export namespace Prisma {
     commission?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    botId?: string | null
   }
 
   export type TradingOrderUpdateInput = {
@@ -17145,6 +17349,7 @@ export namespace Prisma {
     commission?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bot?: TradingBotUpdateOneWithoutOrdersNestedInput
     account?: TradingAccountUpdateOneRequiredWithoutOrdersNestedInput
   }
 
@@ -17161,6 +17366,7 @@ export namespace Prisma {
     commission?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    botId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type TradingOrderCreateManyInput = {
@@ -17176,6 +17382,7 @@ export namespace Prisma {
     commission?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    botId?: string | null
   }
 
   export type TradingOrderUpdateManyMutationInput = {
@@ -17205,6 +17412,7 @@ export namespace Prisma {
     commission?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    botId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type TradingPositionCreateInput = {
@@ -17214,6 +17422,7 @@ export namespace Prisma {
     entryPrice: number
     marketPrice: number
     updatedAt?: Date | string
+    bot?: TradingBotCreateNestedOneWithoutPositionsInput
     account: TradingAccountCreateNestedOneWithoutPositionsInput
   }
 
@@ -17225,6 +17434,7 @@ export namespace Prisma {
     entryPrice: number
     marketPrice: number
     updatedAt?: Date | string
+    botId?: string | null
   }
 
   export type TradingPositionUpdateInput = {
@@ -17234,6 +17444,7 @@ export namespace Prisma {
     entryPrice?: FloatFieldUpdateOperationsInput | number
     marketPrice?: FloatFieldUpdateOperationsInput | number
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bot?: TradingBotUpdateOneWithoutPositionsNestedInput
     account?: TradingAccountUpdateOneRequiredWithoutPositionsNestedInput
   }
 
@@ -17245,6 +17456,7 @@ export namespace Prisma {
     entryPrice?: FloatFieldUpdateOperationsInput | number
     marketPrice?: FloatFieldUpdateOperationsInput | number
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    botId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type TradingPositionCreateManyInput = {
@@ -17255,6 +17467,7 @@ export namespace Prisma {
     entryPrice: number
     marketPrice: number
     updatedAt?: Date | string
+    botId?: string | null
   }
 
   export type TradingPositionUpdateManyMutationInput = {
@@ -17274,6 +17487,7 @@ export namespace Prisma {
     entryPrice?: FloatFieldUpdateOperationsInput | number
     marketPrice?: FloatFieldUpdateOperationsInput | number
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    botId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type SystemSettingCreateInput = {
@@ -17410,6 +17624,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     customStrategy?: CustomStrategyCreateNestedOneWithoutBotsInput
     allocationSession?: AllocationSessionCreateNestedOneWithoutBotsInput
+    orders?: TradingOrderCreateNestedManyWithoutBotInput
+    positions?: TradingPositionCreateNestedManyWithoutBotInput
   }
 
   export type TradingBotUncheckedCreateInput = {
@@ -17423,6 +17639,8 @@ export namespace Prisma {
     allocationSessionId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    orders?: TradingOrderUncheckedCreateNestedManyWithoutBotInput
+    positions?: TradingPositionUncheckedCreateNestedManyWithoutBotInput
   }
 
   export type TradingBotUpdateInput = {
@@ -17436,6 +17654,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     customStrategy?: CustomStrategyUpdateOneWithoutBotsNestedInput
     allocationSession?: AllocationSessionUpdateOneWithoutBotsNestedInput
+    orders?: TradingOrderUpdateManyWithoutBotNestedInput
+    positions?: TradingPositionUpdateManyWithoutBotNestedInput
   }
 
   export type TradingBotUncheckedUpdateInput = {
@@ -17449,6 +17669,8 @@ export namespace Prisma {
     allocationSessionId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orders?: TradingOrderUncheckedUpdateManyWithoutBotNestedInput
+    positions?: TradingPositionUncheckedUpdateManyWithoutBotNestedInput
   }
 
   export type TradingBotCreateManyInput = {
@@ -18039,6 +18261,11 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
+  export type TradingBotNullableScalarRelationFilter = {
+    is?: TradingBotWhereInput | null
+    isNot?: TradingBotWhereInput | null
+  }
+
   export type TradingAccountScalarRelationFilter = {
     is?: TradingAccountWhereInput
     isNot?: TradingAccountWhereInput
@@ -18057,6 +18284,7 @@ export namespace Prisma {
     commission?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    botId?: SortOrder
   }
 
   export type TradingOrderAvgOrderByAggregateInput = {
@@ -18079,6 +18307,7 @@ export namespace Prisma {
     commission?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    botId?: SortOrder
   }
 
   export type TradingOrderMinOrderByAggregateInput = {
@@ -18094,6 +18323,7 @@ export namespace Prisma {
     commission?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    botId?: SortOrder
   }
 
   export type TradingOrderSumOrderByAggregateInput = {
@@ -18111,6 +18341,7 @@ export namespace Prisma {
     entryPrice?: SortOrder
     marketPrice?: SortOrder
     updatedAt?: SortOrder
+    botId?: SortOrder
   }
 
   export type TradingPositionAvgOrderByAggregateInput = {
@@ -18127,6 +18358,7 @@ export namespace Prisma {
     entryPrice?: SortOrder
     marketPrice?: SortOrder
     updatedAt?: SortOrder
+    botId?: SortOrder
   }
 
   export type TradingPositionMinOrderByAggregateInput = {
@@ -18137,6 +18369,7 @@ export namespace Prisma {
     entryPrice?: SortOrder
     marketPrice?: SortOrder
     updatedAt?: SortOrder
+    botId?: SortOrder
   }
 
   export type TradingPositionSumOrderByAggregateInput = {
@@ -18623,10 +18856,26 @@ export namespace Prisma {
     deleteMany?: TradingPositionScalarWhereInput | TradingPositionScalarWhereInput[]
   }
 
+  export type TradingBotCreateNestedOneWithoutOrdersInput = {
+    create?: XOR<TradingBotCreateWithoutOrdersInput, TradingBotUncheckedCreateWithoutOrdersInput>
+    connectOrCreate?: TradingBotCreateOrConnectWithoutOrdersInput
+    connect?: TradingBotWhereUniqueInput
+  }
+
   export type TradingAccountCreateNestedOneWithoutOrdersInput = {
     create?: XOR<TradingAccountCreateWithoutOrdersInput, TradingAccountUncheckedCreateWithoutOrdersInput>
     connectOrCreate?: TradingAccountCreateOrConnectWithoutOrdersInput
     connect?: TradingAccountWhereUniqueInput
+  }
+
+  export type TradingBotUpdateOneWithoutOrdersNestedInput = {
+    create?: XOR<TradingBotCreateWithoutOrdersInput, TradingBotUncheckedCreateWithoutOrdersInput>
+    connectOrCreate?: TradingBotCreateOrConnectWithoutOrdersInput
+    upsert?: TradingBotUpsertWithoutOrdersInput
+    disconnect?: TradingBotWhereInput | boolean
+    delete?: TradingBotWhereInput | boolean
+    connect?: TradingBotWhereUniqueInput
+    update?: XOR<XOR<TradingBotUpdateToOneWithWhereWithoutOrdersInput, TradingBotUpdateWithoutOrdersInput>, TradingBotUncheckedUpdateWithoutOrdersInput>
   }
 
   export type TradingAccountUpdateOneRequiredWithoutOrdersNestedInput = {
@@ -18637,10 +18886,26 @@ export namespace Prisma {
     update?: XOR<XOR<TradingAccountUpdateToOneWithWhereWithoutOrdersInput, TradingAccountUpdateWithoutOrdersInput>, TradingAccountUncheckedUpdateWithoutOrdersInput>
   }
 
+  export type TradingBotCreateNestedOneWithoutPositionsInput = {
+    create?: XOR<TradingBotCreateWithoutPositionsInput, TradingBotUncheckedCreateWithoutPositionsInput>
+    connectOrCreate?: TradingBotCreateOrConnectWithoutPositionsInput
+    connect?: TradingBotWhereUniqueInput
+  }
+
   export type TradingAccountCreateNestedOneWithoutPositionsInput = {
     create?: XOR<TradingAccountCreateWithoutPositionsInput, TradingAccountUncheckedCreateWithoutPositionsInput>
     connectOrCreate?: TradingAccountCreateOrConnectWithoutPositionsInput
     connect?: TradingAccountWhereUniqueInput
+  }
+
+  export type TradingBotUpdateOneWithoutPositionsNestedInput = {
+    create?: XOR<TradingBotCreateWithoutPositionsInput, TradingBotUncheckedCreateWithoutPositionsInput>
+    connectOrCreate?: TradingBotCreateOrConnectWithoutPositionsInput
+    upsert?: TradingBotUpsertWithoutPositionsInput
+    disconnect?: TradingBotWhereInput | boolean
+    delete?: TradingBotWhereInput | boolean
+    connect?: TradingBotWhereUniqueInput
+    update?: XOR<XOR<TradingBotUpdateToOneWithWhereWithoutPositionsInput, TradingBotUpdateWithoutPositionsInput>, TradingBotUncheckedUpdateWithoutPositionsInput>
   }
 
   export type TradingAccountUpdateOneRequiredWithoutPositionsNestedInput = {
@@ -18705,6 +18970,34 @@ export namespace Prisma {
     connect?: AllocationSessionWhereUniqueInput
   }
 
+  export type TradingOrderCreateNestedManyWithoutBotInput = {
+    create?: XOR<TradingOrderCreateWithoutBotInput, TradingOrderUncheckedCreateWithoutBotInput> | TradingOrderCreateWithoutBotInput[] | TradingOrderUncheckedCreateWithoutBotInput[]
+    connectOrCreate?: TradingOrderCreateOrConnectWithoutBotInput | TradingOrderCreateOrConnectWithoutBotInput[]
+    createMany?: TradingOrderCreateManyBotInputEnvelope
+    connect?: TradingOrderWhereUniqueInput | TradingOrderWhereUniqueInput[]
+  }
+
+  export type TradingPositionCreateNestedManyWithoutBotInput = {
+    create?: XOR<TradingPositionCreateWithoutBotInput, TradingPositionUncheckedCreateWithoutBotInput> | TradingPositionCreateWithoutBotInput[] | TradingPositionUncheckedCreateWithoutBotInput[]
+    connectOrCreate?: TradingPositionCreateOrConnectWithoutBotInput | TradingPositionCreateOrConnectWithoutBotInput[]
+    createMany?: TradingPositionCreateManyBotInputEnvelope
+    connect?: TradingPositionWhereUniqueInput | TradingPositionWhereUniqueInput[]
+  }
+
+  export type TradingOrderUncheckedCreateNestedManyWithoutBotInput = {
+    create?: XOR<TradingOrderCreateWithoutBotInput, TradingOrderUncheckedCreateWithoutBotInput> | TradingOrderCreateWithoutBotInput[] | TradingOrderUncheckedCreateWithoutBotInput[]
+    connectOrCreate?: TradingOrderCreateOrConnectWithoutBotInput | TradingOrderCreateOrConnectWithoutBotInput[]
+    createMany?: TradingOrderCreateManyBotInputEnvelope
+    connect?: TradingOrderWhereUniqueInput | TradingOrderWhereUniqueInput[]
+  }
+
+  export type TradingPositionUncheckedCreateNestedManyWithoutBotInput = {
+    create?: XOR<TradingPositionCreateWithoutBotInput, TradingPositionUncheckedCreateWithoutBotInput> | TradingPositionCreateWithoutBotInput[] | TradingPositionUncheckedCreateWithoutBotInput[]
+    connectOrCreate?: TradingPositionCreateOrConnectWithoutBotInput | TradingPositionCreateOrConnectWithoutBotInput[]
+    createMany?: TradingPositionCreateManyBotInputEnvelope
+    connect?: TradingPositionWhereUniqueInput | TradingPositionWhereUniqueInput[]
+  }
+
   export type CustomStrategyUpdateOneWithoutBotsNestedInput = {
     create?: XOR<CustomStrategyCreateWithoutBotsInput, CustomStrategyUncheckedCreateWithoutBotsInput>
     connectOrCreate?: CustomStrategyCreateOrConnectWithoutBotsInput
@@ -18723,6 +19016,62 @@ export namespace Prisma {
     delete?: AllocationSessionWhereInput | boolean
     connect?: AllocationSessionWhereUniqueInput
     update?: XOR<XOR<AllocationSessionUpdateToOneWithWhereWithoutBotsInput, AllocationSessionUpdateWithoutBotsInput>, AllocationSessionUncheckedUpdateWithoutBotsInput>
+  }
+
+  export type TradingOrderUpdateManyWithoutBotNestedInput = {
+    create?: XOR<TradingOrderCreateWithoutBotInput, TradingOrderUncheckedCreateWithoutBotInput> | TradingOrderCreateWithoutBotInput[] | TradingOrderUncheckedCreateWithoutBotInput[]
+    connectOrCreate?: TradingOrderCreateOrConnectWithoutBotInput | TradingOrderCreateOrConnectWithoutBotInput[]
+    upsert?: TradingOrderUpsertWithWhereUniqueWithoutBotInput | TradingOrderUpsertWithWhereUniqueWithoutBotInput[]
+    createMany?: TradingOrderCreateManyBotInputEnvelope
+    set?: TradingOrderWhereUniqueInput | TradingOrderWhereUniqueInput[]
+    disconnect?: TradingOrderWhereUniqueInput | TradingOrderWhereUniqueInput[]
+    delete?: TradingOrderWhereUniqueInput | TradingOrderWhereUniqueInput[]
+    connect?: TradingOrderWhereUniqueInput | TradingOrderWhereUniqueInput[]
+    update?: TradingOrderUpdateWithWhereUniqueWithoutBotInput | TradingOrderUpdateWithWhereUniqueWithoutBotInput[]
+    updateMany?: TradingOrderUpdateManyWithWhereWithoutBotInput | TradingOrderUpdateManyWithWhereWithoutBotInput[]
+    deleteMany?: TradingOrderScalarWhereInput | TradingOrderScalarWhereInput[]
+  }
+
+  export type TradingPositionUpdateManyWithoutBotNestedInput = {
+    create?: XOR<TradingPositionCreateWithoutBotInput, TradingPositionUncheckedCreateWithoutBotInput> | TradingPositionCreateWithoutBotInput[] | TradingPositionUncheckedCreateWithoutBotInput[]
+    connectOrCreate?: TradingPositionCreateOrConnectWithoutBotInput | TradingPositionCreateOrConnectWithoutBotInput[]
+    upsert?: TradingPositionUpsertWithWhereUniqueWithoutBotInput | TradingPositionUpsertWithWhereUniqueWithoutBotInput[]
+    createMany?: TradingPositionCreateManyBotInputEnvelope
+    set?: TradingPositionWhereUniqueInput | TradingPositionWhereUniqueInput[]
+    disconnect?: TradingPositionWhereUniqueInput | TradingPositionWhereUniqueInput[]
+    delete?: TradingPositionWhereUniqueInput | TradingPositionWhereUniqueInput[]
+    connect?: TradingPositionWhereUniqueInput | TradingPositionWhereUniqueInput[]
+    update?: TradingPositionUpdateWithWhereUniqueWithoutBotInput | TradingPositionUpdateWithWhereUniqueWithoutBotInput[]
+    updateMany?: TradingPositionUpdateManyWithWhereWithoutBotInput | TradingPositionUpdateManyWithWhereWithoutBotInput[]
+    deleteMany?: TradingPositionScalarWhereInput | TradingPositionScalarWhereInput[]
+  }
+
+  export type TradingOrderUncheckedUpdateManyWithoutBotNestedInput = {
+    create?: XOR<TradingOrderCreateWithoutBotInput, TradingOrderUncheckedCreateWithoutBotInput> | TradingOrderCreateWithoutBotInput[] | TradingOrderUncheckedCreateWithoutBotInput[]
+    connectOrCreate?: TradingOrderCreateOrConnectWithoutBotInput | TradingOrderCreateOrConnectWithoutBotInput[]
+    upsert?: TradingOrderUpsertWithWhereUniqueWithoutBotInput | TradingOrderUpsertWithWhereUniqueWithoutBotInput[]
+    createMany?: TradingOrderCreateManyBotInputEnvelope
+    set?: TradingOrderWhereUniqueInput | TradingOrderWhereUniqueInput[]
+    disconnect?: TradingOrderWhereUniqueInput | TradingOrderWhereUniqueInput[]
+    delete?: TradingOrderWhereUniqueInput | TradingOrderWhereUniqueInput[]
+    connect?: TradingOrderWhereUniqueInput | TradingOrderWhereUniqueInput[]
+    update?: TradingOrderUpdateWithWhereUniqueWithoutBotInput | TradingOrderUpdateWithWhereUniqueWithoutBotInput[]
+    updateMany?: TradingOrderUpdateManyWithWhereWithoutBotInput | TradingOrderUpdateManyWithWhereWithoutBotInput[]
+    deleteMany?: TradingOrderScalarWhereInput | TradingOrderScalarWhereInput[]
+  }
+
+  export type TradingPositionUncheckedUpdateManyWithoutBotNestedInput = {
+    create?: XOR<TradingPositionCreateWithoutBotInput, TradingPositionUncheckedCreateWithoutBotInput> | TradingPositionCreateWithoutBotInput[] | TradingPositionUncheckedCreateWithoutBotInput[]
+    connectOrCreate?: TradingPositionCreateOrConnectWithoutBotInput | TradingPositionCreateOrConnectWithoutBotInput[]
+    upsert?: TradingPositionUpsertWithWhereUniqueWithoutBotInput | TradingPositionUpsertWithWhereUniqueWithoutBotInput[]
+    createMany?: TradingPositionCreateManyBotInputEnvelope
+    set?: TradingPositionWhereUniqueInput | TradingPositionWhereUniqueInput[]
+    disconnect?: TradingPositionWhereUniqueInput | TradingPositionWhereUniqueInput[]
+    delete?: TradingPositionWhereUniqueInput | TradingPositionWhereUniqueInput[]
+    connect?: TradingPositionWhereUniqueInput | TradingPositionWhereUniqueInput[]
+    update?: TradingPositionUpdateWithWhereUniqueWithoutBotInput | TradingPositionUpdateWithWhereUniqueWithoutBotInput[]
+    updateMany?: TradingPositionUpdateManyWithWhereWithoutBotInput | TradingPositionUpdateManyWithWhereWithoutBotInput[]
+    deleteMany?: TradingPositionScalarWhereInput | TradingPositionScalarWhereInput[]
   }
 
   export type TradingBotCreateNestedManyWithoutAllocationSessionInput = {
@@ -19323,6 +19672,7 @@ export namespace Prisma {
     commission?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    bot?: TradingBotCreateNestedOneWithoutOrdersInput
   }
 
   export type TradingOrderUncheckedCreateWithoutAccountInput = {
@@ -19337,6 +19687,7 @@ export namespace Prisma {
     commission?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    botId?: string | null
   }
 
   export type TradingOrderCreateOrConnectWithoutAccountInput = {
@@ -19356,6 +19707,7 @@ export namespace Prisma {
     entryPrice: number
     marketPrice: number
     updatedAt?: Date | string
+    bot?: TradingBotCreateNestedOneWithoutPositionsInput
   }
 
   export type TradingPositionUncheckedCreateWithoutAccountInput = {
@@ -19365,6 +19717,7 @@ export namespace Prisma {
     entryPrice: number
     marketPrice: number
     updatedAt?: Date | string
+    botId?: string | null
   }
 
   export type TradingPositionCreateOrConnectWithoutAccountInput = {
@@ -19409,6 +19762,7 @@ export namespace Prisma {
     commission?: FloatFilter<"TradingOrder"> | number
     createdAt?: DateTimeFilter<"TradingOrder"> | Date | string
     updatedAt?: DateTimeFilter<"TradingOrder"> | Date | string
+    botId?: StringNullableFilter<"TradingOrder"> | string | null
   }
 
   export type TradingPositionUpsertWithWhereUniqueWithoutAccountInput = {
@@ -19438,6 +19792,40 @@ export namespace Prisma {
     entryPrice?: FloatFilter<"TradingPosition"> | number
     marketPrice?: FloatFilter<"TradingPosition"> | number
     updatedAt?: DateTimeFilter<"TradingPosition"> | Date | string
+    botId?: StringNullableFilter<"TradingPosition"> | string | null
+  }
+
+  export type TradingBotCreateWithoutOrdersInput = {
+    id?: string
+    name: string
+    strategy: string
+    parameters: JsonNullValueInput | InputJsonValue
+    symbol: string
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    customStrategy?: CustomStrategyCreateNestedOneWithoutBotsInput
+    allocationSession?: AllocationSessionCreateNestedOneWithoutBotsInput
+    positions?: TradingPositionCreateNestedManyWithoutBotInput
+  }
+
+  export type TradingBotUncheckedCreateWithoutOrdersInput = {
+    id?: string
+    name: string
+    strategy: string
+    customStrategyId?: string | null
+    parameters: JsonNullValueInput | InputJsonValue
+    symbol: string
+    active?: boolean
+    allocationSessionId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    positions?: TradingPositionUncheckedCreateNestedManyWithoutBotInput
+  }
+
+  export type TradingBotCreateOrConnectWithoutOrdersInput = {
+    where: TradingBotWhereUniqueInput
+    create: XOR<TradingBotCreateWithoutOrdersInput, TradingBotUncheckedCreateWithoutOrdersInput>
   }
 
   export type TradingAccountCreateWithoutOrdersInput = {
@@ -19465,6 +19853,45 @@ export namespace Prisma {
   export type TradingAccountCreateOrConnectWithoutOrdersInput = {
     where: TradingAccountWhereUniqueInput
     create: XOR<TradingAccountCreateWithoutOrdersInput, TradingAccountUncheckedCreateWithoutOrdersInput>
+  }
+
+  export type TradingBotUpsertWithoutOrdersInput = {
+    update: XOR<TradingBotUpdateWithoutOrdersInput, TradingBotUncheckedUpdateWithoutOrdersInput>
+    create: XOR<TradingBotCreateWithoutOrdersInput, TradingBotUncheckedCreateWithoutOrdersInput>
+    where?: TradingBotWhereInput
+  }
+
+  export type TradingBotUpdateToOneWithWhereWithoutOrdersInput = {
+    where?: TradingBotWhereInput
+    data: XOR<TradingBotUpdateWithoutOrdersInput, TradingBotUncheckedUpdateWithoutOrdersInput>
+  }
+
+  export type TradingBotUpdateWithoutOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    strategy?: StringFieldUpdateOperationsInput | string
+    parameters?: JsonNullValueInput | InputJsonValue
+    symbol?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    customStrategy?: CustomStrategyUpdateOneWithoutBotsNestedInput
+    allocationSession?: AllocationSessionUpdateOneWithoutBotsNestedInput
+    positions?: TradingPositionUpdateManyWithoutBotNestedInput
+  }
+
+  export type TradingBotUncheckedUpdateWithoutOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    strategy?: StringFieldUpdateOperationsInput | string
+    customStrategyId?: NullableStringFieldUpdateOperationsInput | string | null
+    parameters?: JsonNullValueInput | InputJsonValue
+    symbol?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    allocationSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    positions?: TradingPositionUncheckedUpdateManyWithoutBotNestedInput
   }
 
   export type TradingAccountUpsertWithoutOrdersInput = {
@@ -19500,6 +19927,39 @@ export namespace Prisma {
     positions?: TradingPositionUncheckedUpdateManyWithoutAccountNestedInput
   }
 
+  export type TradingBotCreateWithoutPositionsInput = {
+    id?: string
+    name: string
+    strategy: string
+    parameters: JsonNullValueInput | InputJsonValue
+    symbol: string
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    customStrategy?: CustomStrategyCreateNestedOneWithoutBotsInput
+    allocationSession?: AllocationSessionCreateNestedOneWithoutBotsInput
+    orders?: TradingOrderCreateNestedManyWithoutBotInput
+  }
+
+  export type TradingBotUncheckedCreateWithoutPositionsInput = {
+    id?: string
+    name: string
+    strategy: string
+    customStrategyId?: string | null
+    parameters: JsonNullValueInput | InputJsonValue
+    symbol: string
+    active?: boolean
+    allocationSessionId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    orders?: TradingOrderUncheckedCreateNestedManyWithoutBotInput
+  }
+
+  export type TradingBotCreateOrConnectWithoutPositionsInput = {
+    where: TradingBotWhereUniqueInput
+    create: XOR<TradingBotCreateWithoutPositionsInput, TradingBotUncheckedCreateWithoutPositionsInput>
+  }
+
   export type TradingAccountCreateWithoutPositionsInput = {
     id?: string
     provider: string
@@ -19525,6 +19985,45 @@ export namespace Prisma {
   export type TradingAccountCreateOrConnectWithoutPositionsInput = {
     where: TradingAccountWhereUniqueInput
     create: XOR<TradingAccountCreateWithoutPositionsInput, TradingAccountUncheckedCreateWithoutPositionsInput>
+  }
+
+  export type TradingBotUpsertWithoutPositionsInput = {
+    update: XOR<TradingBotUpdateWithoutPositionsInput, TradingBotUncheckedUpdateWithoutPositionsInput>
+    create: XOR<TradingBotCreateWithoutPositionsInput, TradingBotUncheckedCreateWithoutPositionsInput>
+    where?: TradingBotWhereInput
+  }
+
+  export type TradingBotUpdateToOneWithWhereWithoutPositionsInput = {
+    where?: TradingBotWhereInput
+    data: XOR<TradingBotUpdateWithoutPositionsInput, TradingBotUncheckedUpdateWithoutPositionsInput>
+  }
+
+  export type TradingBotUpdateWithoutPositionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    strategy?: StringFieldUpdateOperationsInput | string
+    parameters?: JsonNullValueInput | InputJsonValue
+    symbol?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    customStrategy?: CustomStrategyUpdateOneWithoutBotsNestedInput
+    allocationSession?: AllocationSessionUpdateOneWithoutBotsNestedInput
+    orders?: TradingOrderUpdateManyWithoutBotNestedInput
+  }
+
+  export type TradingBotUncheckedUpdateWithoutPositionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    strategy?: StringFieldUpdateOperationsInput | string
+    customStrategyId?: NullableStringFieldUpdateOperationsInput | string | null
+    parameters?: JsonNullValueInput | InputJsonValue
+    symbol?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    allocationSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orders?: TradingOrderUncheckedUpdateManyWithoutBotNestedInput
   }
 
   export type TradingAccountUpsertWithoutPositionsInput = {
@@ -19570,6 +20069,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     allocationSession?: AllocationSessionCreateNestedOneWithoutBotsInput
+    orders?: TradingOrderCreateNestedManyWithoutBotInput
+    positions?: TradingPositionCreateNestedManyWithoutBotInput
   }
 
   export type TradingBotUncheckedCreateWithoutCustomStrategyInput = {
@@ -19582,6 +20083,8 @@ export namespace Prisma {
     allocationSessionId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    orders?: TradingOrderUncheckedCreateNestedManyWithoutBotInput
+    positions?: TradingPositionUncheckedCreateNestedManyWithoutBotInput
   }
 
   export type TradingBotCreateOrConnectWithoutCustomStrategyInput = {
@@ -19682,6 +20185,76 @@ export namespace Prisma {
     create: XOR<AllocationSessionCreateWithoutBotsInput, AllocationSessionUncheckedCreateWithoutBotsInput>
   }
 
+  export type TradingOrderCreateWithoutBotInput = {
+    id?: string
+    symbol: string
+    qty: number
+    side: string
+    type: string
+    price?: number | null
+    status: string
+    filledPrice?: number | null
+    commission?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    account: TradingAccountCreateNestedOneWithoutOrdersInput
+  }
+
+  export type TradingOrderUncheckedCreateWithoutBotInput = {
+    id?: string
+    accountId: string
+    symbol: string
+    qty: number
+    side: string
+    type: string
+    price?: number | null
+    status: string
+    filledPrice?: number | null
+    commission?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TradingOrderCreateOrConnectWithoutBotInput = {
+    where: TradingOrderWhereUniqueInput
+    create: XOR<TradingOrderCreateWithoutBotInput, TradingOrderUncheckedCreateWithoutBotInput>
+  }
+
+  export type TradingOrderCreateManyBotInputEnvelope = {
+    data: TradingOrderCreateManyBotInput | TradingOrderCreateManyBotInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TradingPositionCreateWithoutBotInput = {
+    id?: string
+    symbol: string
+    qty: number
+    entryPrice: number
+    marketPrice: number
+    updatedAt?: Date | string
+    account: TradingAccountCreateNestedOneWithoutPositionsInput
+  }
+
+  export type TradingPositionUncheckedCreateWithoutBotInput = {
+    id?: string
+    accountId: string
+    symbol: string
+    qty: number
+    entryPrice: number
+    marketPrice: number
+    updatedAt?: Date | string
+  }
+
+  export type TradingPositionCreateOrConnectWithoutBotInput = {
+    where: TradingPositionWhereUniqueInput
+    create: XOR<TradingPositionCreateWithoutBotInput, TradingPositionUncheckedCreateWithoutBotInput>
+  }
+
+  export type TradingPositionCreateManyBotInputEnvelope = {
+    data: TradingPositionCreateManyBotInput | TradingPositionCreateManyBotInput[]
+    skipDuplicates?: boolean
+  }
+
   export type CustomStrategyUpsertWithoutBotsInput = {
     update: XOR<CustomStrategyUpdateWithoutBotsInput, CustomStrategyUncheckedUpdateWithoutBotsInput>
     create: XOR<CustomStrategyCreateWithoutBotsInput, CustomStrategyUncheckedCreateWithoutBotsInput>
@@ -19750,6 +20323,38 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type TradingOrderUpsertWithWhereUniqueWithoutBotInput = {
+    where: TradingOrderWhereUniqueInput
+    update: XOR<TradingOrderUpdateWithoutBotInput, TradingOrderUncheckedUpdateWithoutBotInput>
+    create: XOR<TradingOrderCreateWithoutBotInput, TradingOrderUncheckedCreateWithoutBotInput>
+  }
+
+  export type TradingOrderUpdateWithWhereUniqueWithoutBotInput = {
+    where: TradingOrderWhereUniqueInput
+    data: XOR<TradingOrderUpdateWithoutBotInput, TradingOrderUncheckedUpdateWithoutBotInput>
+  }
+
+  export type TradingOrderUpdateManyWithWhereWithoutBotInput = {
+    where: TradingOrderScalarWhereInput
+    data: XOR<TradingOrderUpdateManyMutationInput, TradingOrderUncheckedUpdateManyWithoutBotInput>
+  }
+
+  export type TradingPositionUpsertWithWhereUniqueWithoutBotInput = {
+    where: TradingPositionWhereUniqueInput
+    update: XOR<TradingPositionUpdateWithoutBotInput, TradingPositionUncheckedUpdateWithoutBotInput>
+    create: XOR<TradingPositionCreateWithoutBotInput, TradingPositionUncheckedCreateWithoutBotInput>
+  }
+
+  export type TradingPositionUpdateWithWhereUniqueWithoutBotInput = {
+    where: TradingPositionWhereUniqueInput
+    data: XOR<TradingPositionUpdateWithoutBotInput, TradingPositionUncheckedUpdateWithoutBotInput>
+  }
+
+  export type TradingPositionUpdateManyWithWhereWithoutBotInput = {
+    where: TradingPositionScalarWhereInput
+    data: XOR<TradingPositionUpdateManyMutationInput, TradingPositionUncheckedUpdateManyWithoutBotInput>
+  }
+
   export type TradingBotCreateWithoutAllocationSessionInput = {
     id?: string
     name: string
@@ -19760,6 +20365,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     customStrategy?: CustomStrategyCreateNestedOneWithoutBotsInput
+    orders?: TradingOrderCreateNestedManyWithoutBotInput
+    positions?: TradingPositionCreateNestedManyWithoutBotInput
   }
 
   export type TradingBotUncheckedCreateWithoutAllocationSessionInput = {
@@ -19772,6 +20379,8 @@ export namespace Prisma {
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    orders?: TradingOrderUncheckedCreateNestedManyWithoutBotInput
+    positions?: TradingPositionUncheckedCreateNestedManyWithoutBotInput
   }
 
   export type TradingBotCreateOrConnectWithoutAllocationSessionInput = {
@@ -19888,6 +20497,7 @@ export namespace Prisma {
     commission?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    botId?: string | null
   }
 
   export type TradingPositionCreateManyAccountInput = {
@@ -19897,6 +20507,7 @@ export namespace Prisma {
     entryPrice: number
     marketPrice: number
     updatedAt?: Date | string
+    botId?: string | null
   }
 
   export type TradingOrderUpdateWithoutAccountInput = {
@@ -19911,6 +20522,7 @@ export namespace Prisma {
     commission?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bot?: TradingBotUpdateOneWithoutOrdersNestedInput
   }
 
   export type TradingOrderUncheckedUpdateWithoutAccountInput = {
@@ -19925,6 +20537,7 @@ export namespace Prisma {
     commission?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    botId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type TradingOrderUncheckedUpdateManyWithoutAccountInput = {
@@ -19939,6 +20552,7 @@ export namespace Prisma {
     commission?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    botId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type TradingPositionUpdateWithoutAccountInput = {
@@ -19948,6 +20562,7 @@ export namespace Prisma {
     entryPrice?: FloatFieldUpdateOperationsInput | number
     marketPrice?: FloatFieldUpdateOperationsInput | number
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bot?: TradingBotUpdateOneWithoutPositionsNestedInput
   }
 
   export type TradingPositionUncheckedUpdateWithoutAccountInput = {
@@ -19957,6 +20572,7 @@ export namespace Prisma {
     entryPrice?: FloatFieldUpdateOperationsInput | number
     marketPrice?: FloatFieldUpdateOperationsInput | number
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    botId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type TradingPositionUncheckedUpdateManyWithoutAccountInput = {
@@ -19966,6 +20582,7 @@ export namespace Prisma {
     entryPrice?: FloatFieldUpdateOperationsInput | number
     marketPrice?: FloatFieldUpdateOperationsInput | number
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    botId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type TradingBotCreateManyCustomStrategyInput = {
@@ -19990,6 +20607,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     allocationSession?: AllocationSessionUpdateOneWithoutBotsNestedInput
+    orders?: TradingOrderUpdateManyWithoutBotNestedInput
+    positions?: TradingPositionUpdateManyWithoutBotNestedInput
   }
 
   export type TradingBotUncheckedUpdateWithoutCustomStrategyInput = {
@@ -20002,6 +20621,8 @@ export namespace Prisma {
     allocationSessionId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orders?: TradingOrderUncheckedUpdateManyWithoutBotNestedInput
+    positions?: TradingPositionUncheckedUpdateManyWithoutBotNestedInput
   }
 
   export type TradingBotUncheckedUpdateManyWithoutCustomStrategyInput = {
@@ -20013,6 +20634,106 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     allocationSessionId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TradingOrderCreateManyBotInput = {
+    id?: string
+    accountId: string
+    symbol: string
+    qty: number
+    side: string
+    type: string
+    price?: number | null
+    status: string
+    filledPrice?: number | null
+    commission?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TradingPositionCreateManyBotInput = {
+    id?: string
+    accountId: string
+    symbol: string
+    qty: number
+    entryPrice: number
+    marketPrice: number
+    updatedAt?: Date | string
+  }
+
+  export type TradingOrderUpdateWithoutBotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    symbol?: StringFieldUpdateOperationsInput | string
+    qty?: FloatFieldUpdateOperationsInput | number
+    side?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: StringFieldUpdateOperationsInput | string
+    filledPrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    commission?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    account?: TradingAccountUpdateOneRequiredWithoutOrdersNestedInput
+  }
+
+  export type TradingOrderUncheckedUpdateWithoutBotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    symbol?: StringFieldUpdateOperationsInput | string
+    qty?: FloatFieldUpdateOperationsInput | number
+    side?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: StringFieldUpdateOperationsInput | string
+    filledPrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    commission?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TradingOrderUncheckedUpdateManyWithoutBotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    symbol?: StringFieldUpdateOperationsInput | string
+    qty?: FloatFieldUpdateOperationsInput | number
+    side?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: StringFieldUpdateOperationsInput | string
+    filledPrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    commission?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TradingPositionUpdateWithoutBotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    symbol?: StringFieldUpdateOperationsInput | string
+    qty?: FloatFieldUpdateOperationsInput | number
+    entryPrice?: FloatFieldUpdateOperationsInput | number
+    marketPrice?: FloatFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    account?: TradingAccountUpdateOneRequiredWithoutPositionsNestedInput
+  }
+
+  export type TradingPositionUncheckedUpdateWithoutBotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    symbol?: StringFieldUpdateOperationsInput | string
+    qty?: FloatFieldUpdateOperationsInput | number
+    entryPrice?: FloatFieldUpdateOperationsInput | number
+    marketPrice?: FloatFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TradingPositionUncheckedUpdateManyWithoutBotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    symbol?: StringFieldUpdateOperationsInput | string
+    qty?: FloatFieldUpdateOperationsInput | number
+    entryPrice?: FloatFieldUpdateOperationsInput | number
+    marketPrice?: FloatFieldUpdateOperationsInput | number
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -20038,6 +20759,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     customStrategy?: CustomStrategyUpdateOneWithoutBotsNestedInput
+    orders?: TradingOrderUpdateManyWithoutBotNestedInput
+    positions?: TradingPositionUpdateManyWithoutBotNestedInput
   }
 
   export type TradingBotUncheckedUpdateWithoutAllocationSessionInput = {
@@ -20050,6 +20773,8 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orders?: TradingOrderUncheckedUpdateManyWithoutBotNestedInput
+    positions?: TradingPositionUncheckedUpdateManyWithoutBotNestedInput
   }
 
   export type TradingBotUncheckedUpdateManyWithoutAllocationSessionInput = {

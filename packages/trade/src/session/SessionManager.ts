@@ -17,6 +17,8 @@ export class SessionManager {
   public maxDrawdownMap = new Map<string, number>();
   public positionsMap = new Map<string, Map<string, VirtualPosition>>();
   public lastPrices = new Map<string, number>();
+  public providerMap = new Map<string, string>();
+  public tradingMode: 'paper' | 'live' = 'paper';
 
   private constructor() {}
 
@@ -28,17 +30,34 @@ export class SessionManager {
   }
 
   async loadSessions(): Promise<void> {
-    const sessions = await prisma.allocationSession.findMany();
+    const sessions = await prisma.allocationSession.findMany({
+      include: { bots: true }
+    });
     const activeIds = new Set(sessions.map(s => s.id));
     
     for (const id of Array.from(this.cashMap.keys())) {
       if (!activeIds.has(id)) this.clearSessionState(id);
     }
     
+    const modeSetting = await prisma.systemSetting.findUnique({ where: { key: "trading_mode" } });
+    this.tradingMode = (modeSetting?.value as 'paper' | 'live') ?? 'paper';
+    
     for (const session of sessions) {
-      this.cashMap.set(session.id, session.virtualCash);
+      let virtualCash = session.virtualCash;
+      
+      // If there are no bots associated with the session, reset its virtual cash to capital
+      if (session.bots.length === 0 && session.virtualCash !== session.capital) {
+        virtualCash = session.capital;
+        await prisma.allocationSession.update({
+          where: { id: session.id },
+          data: { virtualCash }
+        });
+      }
+
+      this.cashMap.set(session.id, virtualCash);
       this.capitalMap.set(session.id, session.capital);
       this.maxDrawdownMap.set(session.id, session.maxDrawdownPct);
+      this.providerMap.set(session.id, session.provider);
       if (!this.positionsMap.has(session.id)) {
         this.positionsMap.set(session.id, new Map());
       }
@@ -50,6 +69,7 @@ export class SessionManager {
     this.capitalMap.delete(sessionId);
     this.maxDrawdownMap.delete(sessionId);
     this.positionsMap.delete(sessionId);
+    this.providerMap.delete(sessionId);
   }
 
   updateLastPrice(symbol: string, price: number): void {

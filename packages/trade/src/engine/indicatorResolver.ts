@@ -8,7 +8,7 @@ type BuilderFn = (s: any, base: BarSeries, map: Map<string, BarSeries>) => Serie
 const builders: Record<string, BuilderFn> = {
   rsi: (s, base) => new RSI('rsi', { period: s.rsiPeriod ?? 14, field: 'close' }).calculate(base),
   sma: (s, base) => new SMA('sma', { period: s.smaPeriod ?? 50, field: 'close' }).calculate(base),
-  pivotTrend: (s, base) => new PivotTrend('pivotTrend').calculate(base),
+  pivotTrend: (s, base) => new PivotTrend('pivotTrend', { continuousTrend: s.continuousTrend }).calculate(base),
   fastEma: (s, base) => new EMA('fastEma', { period: s.fastPeriod ?? 9, field: 'close' }).calculate(base),
   slowEma: (s, base) => new EMA('slowEma', { period: s.slowPeriod ?? 20, field: 'close' }).calculate(base),
   fastSma: (s, base) => new SMA('fastSma', { period: s.fastPeriod ?? 50, field: 'close' }).calculate(base),
@@ -27,7 +27,7 @@ const builders: Record<string, BuilderFn> = {
   macd: (s, base) => new MACD('macd', { fastPeriod: s.fastPeriod ?? 12, slowPeriod: s.slowPeriod ?? 26, field: 'close' }).calculate(base),
   macdSignal: (s, base) => new MACDSignal('macdSignal', { fastPeriod: s.fastPeriod ?? 12, slowPeriod: s.slowPeriod ?? 26, signalPeriod: s.signalPeriod ?? 9, field: 'close' }).calculate(base),
   dailyEma50: (s, base, map) => new EMA('dailyEma50', { period: s.dailyEmaPeriod ?? 50, field: 'close' }).calculate(map.get('daily') ?? base),
-  dailyPivotTrend: (s, base, map) => new PivotTrend('dailyPivotTrend').calculate(map.get('daily') ?? base),
+  dailyPivotTrend: (s, base, map) => new PivotTrend('dailyPivotTrend', { continuousTrend: s.continuousTrend }).calculate(map.get('daily') ?? base),
   smaClose: (s, base) => new SMA('smaClose', { period: s.smaPeriod ?? 20, field: 'close' }).calculate(base),
 };
 

@@ -8,6 +8,7 @@ export interface ExecutorConfig {
   optionSelector?: OptionSelector;
   allocationSessionId?: string;
   allocationRatio?: number;
+  botId?: string;
 }
 
 export interface ExecutorCallbacks {
@@ -77,7 +78,7 @@ export class LiveExecutor {
     const side = determineOrderSide(isEntry, isShort, !!this.config.tradeOptions);
     console.log(`[Executor] Placing order: ${side} ${qty} ${orderSymbol}`);
     try {
-      const res = await this.broker.placeOrder({ symbol: orderSymbol, qty, side, type: 'market' });
+      const res = await this.broker.placeOrder({ symbol: orderSymbol, qty, side, type: 'market', botId: this.config.botId });
       console.log(`[Executor] Successfully placed order - Order ID: ${res.id}`);
       const sessionId = this.config.allocationSessionId;
       if (sessionId && this.callbacks.recordFill) {

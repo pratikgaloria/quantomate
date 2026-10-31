@@ -2,6 +2,16 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { AVAILABLE_STRATEGIES } from './availableStrategies';
 
+const OLD_BASE_TYPE_MAP: Record<string, { baseType: string; tradeOptions: boolean }> = {
+  PivotTrendOption: { baseType: 'PivotTrend', tradeOptions: true },
+  VwapRvolOption: { baseType: 'VwapRvol', tradeOptions: true },
+  VsaClimacticOption: { baseType: 'VsaClimactic', tradeOptions: true },
+  WeeklyAvwapOption: { baseType: 'WeeklyAvwap', tradeOptions: true },
+  ChandelierTrendOption: { baseType: 'ChandelierTrend', tradeOptions: true },
+  IndexOptionMomentum: { baseType: 'IndexMomentum', tradeOptions: true },
+  IndexOptionRsiReversion: { baseType: 'IndexRsiReversion', tradeOptions: true }
+};
+
 export function useStrategies(setPageTitle: any) {
   const [strategies, setStrategies] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -46,9 +56,18 @@ export function useStrategies(setPageTitle: any) {
     setIsEditMode(true);
     setEditingId(strat.id);
     setFormName(strat.name);
-    setFormBaseType(strat.baseType in AVAILABLE_STRATEGIES ? strat.baseType : 'GoldenCross');
+
+    let baseType = strat.baseType;
+    let parameters = { ...(strat.parameters || {}) };
+    if (strat.baseType in OLD_BASE_TYPE_MAP) {
+      const mapped = OLD_BASE_TYPE_MAP[strat.baseType];
+      baseType = mapped.baseType;
+      parameters.tradeOptions = mapped.tradeOptions;
+    }
+
+    setFormBaseType(baseType in AVAILABLE_STRATEGIES ? baseType : 'GoldenCross');
     setFormInterval(strat.interval);
-    setFormParameters(strat.parameters || {});
+    setFormParameters(parameters);
     setShowModal(true);
   };
 

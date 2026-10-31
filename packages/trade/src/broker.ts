@@ -20,6 +20,7 @@ export interface OrderRequest {
   stopPrice?: number;
   timeInForce?: 'day' | 'gtc' | 'ioc';
   parentOrderId?: string;     // For bracket orders (take-profit/stop-loss legs)
+  botId?: string;             // Associated strategy bot ID
 }
 
 export interface OrderResult {
@@ -32,6 +33,7 @@ export interface OrderResult {
   commissionPaid?: number;
   symbol?: string;
   side?: OrderSide;
+  botId?: string;             // Associated strategy bot ID
 }
 
 export interface BrokerPosition {
@@ -41,6 +43,7 @@ export interface BrokerPosition {
   marketPrice: number;
   unrealizedPL: number;
   costBasis: number;
+  botId?: string;             // Associated strategy bot ID
 }
 
 export interface IBroker {

@@ -14,7 +14,8 @@ export function mapBotsConfig(openBots: any[], defaultCandleInterval: string): B
       tradeOptions: isOptionStrat,
       optionSelector: parameters.optionSelector || undefined,
       allocationSessionId: bot.allocationSessionId || undefined,
-      allocationRatio: isOptionStrat ? 0.05 : 0.95
+      allocationRatio: isOptionStrat ? 0.05 : 0.95,
+      botId: bot.id
     };
 
     const symbols = (bot.symbol || "")

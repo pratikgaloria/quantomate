@@ -64,16 +64,41 @@ const symbolMatchesBot = (tradeSymbol: string, botSym: string): boolean => {
   });
 };
 
-export const getBotOrders = (botSymbol: string, orders: any[]): any[] => {
-  return orders.filter(o => o.symbol && symbolMatchesBot(o.symbol, botSymbol));
+export const getBotOrders = (bot: any, orders: any[]): any[] => {
+  if (!bot) return [];
+  const isString = typeof bot === 'string';
+  const botId = isString ? null : bot.id;
+  const botSymbol = isString ? bot : bot.symbol;
+  return orders.filter(o => {
+    if (o.botId && botId) return o.botId === botId;
+    return o.symbol && symbolMatchesBot(o.symbol, botSymbol);
+  });
 };
 
-export const getBotPositions = (botSymbol: string, positions: any[]): any[] => {
-  return positions.filter(p => symbolMatchesBot(p.symbol, botSymbol));
+export const getBotPositions = (bot: any, positions: any[]): any[] => {
+  if (!bot) return [];
+  const isString = typeof bot === 'string';
+  const botId = isString ? null : bot.id;
+  const botSymbol = isString ? bot : bot.symbol;
+  return positions.filter(p => {
+    if (p.botId && botId) return p.botId === botId;
+    return symbolMatchesBot(p.symbol, botSymbol);
+  });
 };
 
-export const calculateBotPL = (botSymbol: string, orders: any[], positions: any[]) => {
-  const botOrders = orders.filter(o => o.symbol && symbolMatchesBot(o.symbol, botSymbol) && o.status.toLowerCase() === 'filled');
+export const calculateBotPL = (bot: any, orders: any[], positions: any[]) => {
+  if (!bot) return { realizedPL: 0, unrealizedPL: 0, totalPL: 0 };
+  const isString = typeof bot === 'string';
+  const botId = isString ? null : bot.id;
+  const botSymbol = isString ? bot : bot.symbol;
+
+  const botOrders = orders.filter(o => {
+    const isFilled = o.status?.toLowerCase() === 'filled';
+    if (!isFilled) return false;
+    if (o.botId && botId) return o.botId === botId;
+    return o.symbol && symbolMatchesBot(o.symbol, botSymbol);
+  });
+
   let realizedPL = 0;
   let currentQty = 0;
   let avgCost = 0;
@@ -107,7 +132,11 @@ export const calculateBotPL = (botSymbol: string, orders: any[], positions: any[
       }
     }
   }
-  const botPositions = positions.filter(p => symbolMatchesBot(p.symbol, botSymbol));
+
+  const botPositions = positions.filter(p => {
+    if (p.botId && botId) return p.botId === botId;
+    return symbolMatchesBot(p.symbol, botSymbol);
+  });
   const unrealizedPL = botPositions.reduce((sum, pos) => sum + (pos.marketPrice - (pos.avgEntryPrice || pos.entryPrice)) * pos.qty, 0);
   return { realizedPL, unrealizedPL, totalPL: realizedPL + unrealizedPL };
 };
@@ -117,7 +146,7 @@ export const calculateAccountPL = (account: any, bots: any[], orders: any[], pos
   let totalRealizedPL = 0;
   let totalUnrealizedPL = 0;
   for (const bot of accountBots) {
-    const botPL = calculateBotPL(bot.symbol, orders, positions);
+    const botPL = calculateBotPL(bot, orders, positions);
     totalRealizedPL += botPL.realizedPL;
     totalUnrealizedPL += botPL.unrealizedPL;
   }
@@ -128,9 +157,19 @@ export const calculateAccountPL = (account: any, bots: any[], orders: any[], pos
 };
 
 /** Group orders into trade cycles (entry + exit pairs) for a given bot symbol */
-export const groupOrdersIntoTrades = (botSymbol: string, orders: any[], positions: any[]) => {
+export const groupOrdersIntoTrades = (bot: any, orders: any[], positions: any[]) => {
+  if (!bot) return [];
+  const isString = typeof bot === 'string';
+  const botId = isString ? null : bot.id;
+  const botSymbol = isString ? bot : bot.symbol;
+
   const botOrders = orders
-    .filter(o => o.symbol && symbolMatchesBot(o.symbol, botSymbol) && o.status?.toLowerCase() === 'filled')
+    .filter(o => {
+      const isFilled = o.status?.toLowerCase() === 'filled';
+      if (!isFilled) return false;
+      if (o.botId && botId) return o.botId === botId;
+      return o.symbol && symbolMatchesBot(o.symbol, botSymbol);
+    })
     .sort((a, b) => new Date(a.filledAt || '').getTime() - new Date(b.filledAt || '').getTime());
 
   const trades: { symbol: string; entryOrder: any; exitOrder: any | null; qty: number; entryPrice: number; exitPrice: number | null; pnl: number | null; isOpen: boolean }[] = [];
@@ -185,7 +224,10 @@ export const groupOrdersIntoTrades = (botSymbol: string, orders: any[], position
   // Remaining open entries become open trades
   for (const entry of openEntries) {
     const entryPrice = entry.filledPrice || entry.avgFillPrice || 0;
-    const pos = positions.find(p => symbolMatchesBot(p.symbol, entry.symbol));
+    const pos = positions.find(p => {
+      if (p.botId && botId) return p.botId === botId && p.symbol === entry.symbol;
+      return symbolMatchesBot(p.symbol, entry.symbol);
+    });
     const marketPrice = pos ? (pos.marketPrice || pos.entryPrice) : entryPrice;
     const isBuy = entry.side?.toLowerCase().startsWith('buy');
     const qty = entry.filledQty || entry.qty || 0;

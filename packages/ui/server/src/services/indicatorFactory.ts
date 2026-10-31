@@ -8,8 +8,8 @@ type BuilderFn = (p: any, base: BarSeries, ds?: BarSeries) => Series<number>;
 const builders: Record<string, BuilderFn> = {
   fastSma: (p, s) => new SMA('fastSma', { period: p.fastPeriod || 50, field: 'close' }).calculate(s),
   slowSma: (p, s) => new SMA('slowSma', { period: p.slowPeriod || 200, field: 'close' }).calculate(s),
-  pivotTrend: (p, s) => new PivotTrend('pivotTrend').calculate(s),
-  dailyPivotTrend: (p, s, ds) => new PivotTrend('dailyPivotTrend').calculate(ds || s),
+  pivotTrend: (p, s) => new PivotTrend('pivotTrend', { continuousTrend: p.continuousTrend }).calculate(s),
+  dailyPivotTrend: (p, s, ds) => new PivotTrend('dailyPivotTrend', { continuousTrend: p.continuousTrend }).calculate(ds || s),
   rsi: (p, s) => new RSI('rsi', { period: p.rsiPeriod || 14, field: 'close' }).calculate(s),
   sma: (p, s) => new SMA('sma', { period: p.smaPeriod || 50, field: 'close' }).calculate(s),
   bbUpper: (p, s) => new BB('bbUpper', { period: p.period ?? p.bbPeriod ?? 20, multiplier: p.multiplier ?? p.bbStdDev ?? 2.0, band: 'upper' }).calculate(s),
@@ -41,11 +41,17 @@ const strategyIndicatorMap: Record<string, string[]> = {
   'bear-put-spread': ['fastEma', 'slowEma', 'rsi'],
   'long-straddle': ['rsi'],
   'long-strangle': ['rsi'],
+  'index-momentum': ['fastEma', 'slowEma'],
   'index-option-momentum': ['fastEma', 'slowEma'],
+  'index-rsi-reversion': ['rsi'],
   'index-option-rsi-reversion': ['rsi'],
+  'vwap-rvol': ['vwap', 'rvol'],
   'vwap-rvol-option': ['vwap', 'rvol'],
+  'vsa-climactic': ['bbUpper', 'bbMiddle', 'bbLower', 'rvol'],
   'vsa-climactic-option': ['bbUpper', 'bbMiddle', 'bbLower', 'rvol'],
+  'weekly-avwap': ['weeklyAvwap', 'volumeSma'],
   'weekly-avwap-option': ['weeklyAvwap', 'volumeSma'],
+  'chandelier-trend': ['chandelierLong', 'chandelierShort', 'rvol'],
   'chandelier-trend-option': ['chandelierLong', 'chandelierShort', 'rvol'],
 };
 

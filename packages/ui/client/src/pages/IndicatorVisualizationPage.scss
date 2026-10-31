@@ -87,7 +87,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.25rem;
+    gap: 0.5rem;
     width: 100%;
   }
 
@@ -95,12 +95,12 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.6rem;
+    gap: 1rem;
     padding: 0.2rem 0.4rem;
     background: hsl(var(--card) / 0.85);
     backdrop-filter: blur(4px);
     border: 1px solid hsl(var(--border));
-    font-size: 0.72rem;
+    font-size: 0.8rem;
     color: hsl(var(--foreground));
     transition: all 0.12s;
 
@@ -116,9 +116,8 @@
     }
 
     &-color-dot {
-      width: 10px;
-      height: 3px;
-      border-radius: 1px;
+      width: 16px;
+      height: 4px;
       display: inline-block;
     }
 
@@ -139,7 +138,7 @@
       padding: 0.1rem;
       cursor: pointer;
       color: hsl(var(--muted-foreground));
-      font-size: 0.75rem;
+      font-size: 1rem;
       line-height: 1;
       display: inline-flex;
       align-items: center;

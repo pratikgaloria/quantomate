@@ -4,6 +4,15 @@ import { SessionManager } from './SessionManager';
  * Checks if a session has hit its maximum allowed drawdown limit.
  */
 export function isDrawdownLimitHit(manager: SessionManager, sessionId: string): boolean {
+  if (manager.tradingMode === 'paper') {
+    return false; // Skip drawdown limit check during paper trading
+  }
+
+  const provider = manager.providerMap.get(sessionId);
+  if (provider === 'paper') {
+    return false; // Skip drawdown limit check for paper trading sessions
+  }
+
   const startingCapital = manager.capitalMap.get(sessionId) ?? 0;
   if (startingCapital <= 0) return false;
 

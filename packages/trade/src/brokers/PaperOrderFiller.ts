@@ -56,6 +56,7 @@ export async function processPaperOrder(
       type: order.type,
       price: order.limitPrice || null,
       status: 'pending',
+      botId: order.botId,
       createdAt: brokerState.currentSimulatedTime ? new Date(brokerState.currentSimulatedTime) : undefined,
     },
   });

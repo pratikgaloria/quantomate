@@ -28,7 +28,7 @@ export async function getCustomStrategiesData(req: Request, res: Response) {
         let realizedPL = 0;
         let currentQty = 0;
         let avgCost = 0;
-        const botOrders = orders.filter(o => o.symbol && symbolMatchesBot(o.symbol, bot.symbol));
+        const botOrders = orders.filter(o => o.botId ? o.botId === bot.id : (o.symbol && symbolMatchesBot(o.symbol, bot.symbol)));
         const sortedOrders = [...botOrders].sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
         for (const ord of sortedOrders) {
           const isBuy = ord.side.toLowerCase().startsWith('buy');
@@ -61,7 +61,7 @@ export async function getCustomStrategiesData(req: Request, res: Response) {
           }
         }
 
-        const botPositions = positions.filter(p => symbolMatchesBot(p.symbol, bot.symbol));
+        const botPositions = positions.filter(p => p.botId ? p.botId === bot.id : symbolMatchesBot(p.symbol, bot.symbol));
         const unrealizedPL = botPositions.reduce((sum, pos) => sum + (pos.marketPrice - pos.entryPrice) * pos.qty, 0);
         totalPL += (realizedPL + unrealizedPL);
       }

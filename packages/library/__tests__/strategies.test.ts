@@ -105,9 +105,10 @@ describe('Strategy Regression Tests', () => {
   });
 
   test('PivotTrendStrategy evaluation with trend filter', () => {
+    // Set daily bar timestamps to separate days to match getSecondaryIndexBefore date comparison
     const dailySeries = new BarSeries([
-      { open: 100, high: 105, low: 95, close: 102, volume: 1000, timestamp: 0 },
-      { open: 102, high: 110, low: 101, close: 109, volume: 1200, timestamp: 100000 },
+      { open: 100, high: 105, low: 95, close: 102, volume: 1000, timestamp: 0 }, // Jan 1st 1970
+      { open: 102, high: 110, low: 101, close: 109, volume: 1200, timestamp: 86400000 }, // Jan 2nd 1970
     ]);
     const dailyTrend = new Series([PIVOT_TREND_DOWN, PIVOT_TREND_UP]);
 
@@ -136,11 +137,10 @@ describe('Strategy Regression Tests', () => {
 
     currentStatus = 'idle';
     
-    // Create an intraday series with a timestamp in range (0, 100000)
-    // This resolves to dailyIndex = 0 where dailyPivotTrend is DOWN (-1)
+    // Intraday bar 6 timestamp on Jan 2nd resolves to Jan 1st daily index (0) where daily trend is DOWN
     const testIntradayBars = [
       ...series.toArray().slice(0, 6),
-      { open: 100, high: 100, low: 100, close: 100, volume: 0, timestamp: 50000 }
+      { open: 100, high: 100, low: 100, close: 100, volume: 0, timestamp: 86400000 + 50000 }
     ];
     const testSeries = new BarSeries(testIntradayBars);
 
@@ -152,10 +152,10 @@ describe('Strategy Regression Tests', () => {
     const result = strategy.evaluate(testSeries, 6, localContext);
     expect(result).toEqual({ action: 'idle' });
 
-    // When daily trend is UP (timestamp = 150000 -> dailyIndex = 1)
+    // Intraday bar 6 timestamp on Jan 3rd resolves to Jan 2nd daily index (1) where daily trend is UP
     const testSeriesUp = new BarSeries([
       ...series.toArray().slice(0, 6),
-      { open: 100, high: 100, low: 100, close: 100, volume: 0, timestamp: 150000 }
+      { open: 100, high: 100, low: 100, close: 100, volume: 0, timestamp: 86400000 * 2 + 50000 }
     ]);
     const resultUp = strategy.evaluate(testSeriesUp, 6, localContext);
     expect(resultUp).toEqual({

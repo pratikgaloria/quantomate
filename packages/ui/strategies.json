@@ -31,6 +31,12 @@
             "both"
           ],
           "description": "Trading direction"
+        },
+        {
+          "name": "tradeOptions",
+          "type": "boolean",
+          "default": false,
+          "description": "Execute over derivatives"
         }
       ]
     },
@@ -94,6 +100,18 @@
           "max": 5,
           "step": 0.1,
           "description": "Stop Loss ATR Multiplier"
+        },
+        {
+          "name": "continuousTrend",
+          "type": "boolean",
+          "default": false,
+          "description": "Continuous Trend (Ignore Neutral)"
+        },
+        {
+          "name": "tradeOptions",
+          "type": "boolean",
+          "default": false,
+          "description": "Execute over derivatives"
         }
       ]
     },
@@ -150,6 +168,12 @@
             "both"
           ],
           "description": "Trading direction"
+        },
+        {
+          "name": "tradeOptions",
+          "type": "boolean",
+          "default": false,
+          "description": "Execute over derivatives"
         }
       ]
     },
@@ -184,6 +208,12 @@
             "both"
           ],
           "description": "Trading direction"
+        },
+        {
+          "name": "tradeOptions",
+          "type": "boolean",
+          "default": false,
+          "description": "Execute over derivatives"
         }
       ]
     },
@@ -210,6 +240,12 @@
             "both"
           ],
           "description": "Trading direction"
+        },
+        {
+          "name": "tradeOptions",
+          "type": "boolean",
+          "default": false,
+          "description": "Execute over derivatives"
         }
       ]
     },
@@ -322,6 +358,12 @@
           "max": 0.05,
           "step": 0.0001,
           "description": "Slippage rate"
+        },
+        {
+          "name": "tradeOptions",
+          "type": "boolean",
+          "default": false,
+          "description": "Execute over derivatives"
         }
       ]
     },
@@ -375,6 +417,12 @@
           "min": 1,
           "max": 10,
           "description": "Strike offset count"
+        },
+        {
+          "name": "tradeOptions",
+          "type": "boolean",
+          "default": true,
+          "description": "Execute over derivatives"
         }
       ]
     },
@@ -406,6 +454,12 @@
           "min": 51,
           "max": 90,
           "description": "Upper RSI breakout limit"
+        },
+        {
+          "name": "tradeOptions",
+          "type": "boolean",
+          "default": true,
+          "description": "Execute over derivatives"
         }
       ]
     },
@@ -445,12 +499,18 @@
           "min": 1,
           "max": 10,
           "description": "Strike offset count"
+        },
+        {
+          "name": "tradeOptions",
+          "type": "boolean",
+          "default": true,
+          "description": "Execute over derivatives"
         }
       ]
     },
     {
-      "id": "index-option-momentum",
-      "name": "Index Option Momentum",
+      "id": "index-momentum",
+      "name": "Index Momentum",
       "description": "Option momentum strategy based on EMA crossovers of the underlying index.",
       "parameters": [
         {
@@ -480,12 +540,18 @@
             "low"
           ],
           "description": "Source Candle Value"
+        },
+        {
+          "name": "tradeOptions",
+          "type": "boolean",
+          "default": false,
+          "description": "Execute over derivatives"
         }
       ]
     },
     {
-      "id": "index-option-rsi-reversion",
-      "name": "Index Option RSI Reversion",
+      "id": "index-rsi-reversion",
+      "name": "Index RSI Reversion",
       "description": "RSI reversion options strategy on the index.",
       "parameters": [
         {
@@ -523,75 +589,18 @@
             "low"
           ],
           "description": "Source Candle Value"
-        }
-      ]
-    },
-    {
-      "id": "pivot-trend-option",
-      "name": "Pivot Trend Option",
-      "description": "Option trading based on Pivot Point trend lines.",
-      "parameters": [
-        {
-          "name": "direction",
-          "type": "select",
-          "default": "both",
-          "options": [
-            "long",
-            "short",
-            "both"
-          ],
-          "description": "Trading direction"
         },
         {
-          "name": "useTrendFilter",
+          "name": "tradeOptions",
           "type": "boolean",
           "default": false,
-          "description": "Use higher timeframe trend filter"
-        },
-        {
-          "name": "trendFilterInterval",
-          "type": "select",
-          "default": "1d",
-          "options": [
-            "1d",
-            "1wk"
-          ],
-          "description": "Trend filter interval"
-        },
-        {
-          "name": "stopLossType",
-          "type": "select",
-          "default": "none",
-          "options": [
-            "none",
-            "fixed-atr",
-            "trailing-atr",
-            "pivot"
-          ],
-          "description": "Stop Loss Type"
-        },
-        {
-          "name": "atrPeriod",
-          "type": "number",
-          "default": 14,
-          "min": 5,
-          "max": 50,
-          "description": "ATR Period"
-        },
-        {
-          "name": "stopLossMultiplier",
-          "type": "number",
-          "default": 2,
-          "min": 0.5,
-          "max": 5,
-          "step": 0.1,
-          "description": "Stop Loss ATR Multiplier"
+          "description": "Execute over derivatives"
         }
       ]
     },
     {
-      "id": "vwap-rvol-option",
-      "name": "VWAP + RVOL Option",
+      "id": "vwap-rvol",
+      "name": "VWAP + RVOL",
       "description": "Option entry when price crosses VWAP on high Relative Volume.",
       "parameters": [
         {
@@ -614,12 +623,18 @@
             "low"
           ],
           "description": "Source Candle Value"
+        },
+        {
+          "name": "tradeOptions",
+          "type": "boolean",
+          "default": false,
+          "description": "Execute over derivatives"
         }
       ]
     },
     {
-      "id": "vsa-climactic-option",
-      "name": "VSA Climactic Option",
+      "id": "vsa-climactic",
+      "name": "VSA Climactic",
       "description": "Option entry on climactic volume spikes and small candle bodies near BB limits.",
       "parameters": [
         {
@@ -668,12 +683,18 @@
             "low"
           ],
           "description": "Source Candle Value"
+        },
+        {
+          "name": "tradeOptions",
+          "type": "boolean",
+          "default": false,
+          "description": "Execute over derivatives"
         }
       ]
     },
     {
-      "id": "weekly-avwap-option",
-      "name": "Weekly AVWAP Option",
+      "id": "weekly-avwap",
+      "name": "Weekly AVWAP",
       "description": "Weekly Anchored VWAP crossover option play with volume filter.",
       "parameters": [
         {
@@ -683,12 +704,18 @@
           "min": 5,
           "max": 50,
           "description": "Volume SMA Period"
+        },
+        {
+          "name": "tradeOptions",
+          "type": "boolean",
+          "default": false,
+          "description": "Execute over derivatives"
         }
       ]
     },
     {
-      "id": "chandelier-trend-option",
-      "name": "Chandelier Trend Option",
+      "id": "chandelier-trend",
+      "name": "Chandelier Trend",
       "description": "Option entry based on Chandelier Exit signals and high volume.",
       "parameters": [
         {
@@ -716,6 +743,12 @@
           "max": 5,
           "step": 0.1,
           "description": "RVOL Threshold"
+        },
+        {
+          "name": "tradeOptions",
+          "type": "boolean",
+          "default": false,
+          "description": "Execute over derivatives"
         }
       ]
     }

@@ -210,7 +210,8 @@ export const INDICATORS_SCHEMA: IndicatorSchema[] = [
     params: [
       { name: 'close', label: 'Close Source', type: 'select', default: 'close', options: ['close'] },
       { name: 'high', label: 'High Source', type: 'select', default: 'high', options: ['high'] },
-      { name: 'low', label: 'Low Source', type: 'select', default: 'low', options: ['low'] }
+      { name: 'low', label: 'Low Source', type: 'select', default: 'low', options: ['low'] },
+      { name: 'continuousTrend', label: 'Continuous Trend (Ignore Neutral)', type: 'select', default: 'false', options: ['true', 'false'] }
     ]
   }
 ];

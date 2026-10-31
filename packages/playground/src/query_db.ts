@@ -15,8 +15,18 @@ async function main() {
   const positions = await prisma.tradingPosition.findMany();
   console.log('--- Active Positions in DB ---');
   console.log(positions);
+
+  const bots = await prisma.tradingBot.findMany();
+  console.log('--- Trading Bots in DB ---');
+  console.log(bots);
+
+  const sessions = await prisma.allocationSession.findMany();
+  console.log('--- Allocation Sessions in DB ---');
+  console.log(sessions);
 }
 
 main()
   .catch(console.error)
   .finally(() => prisma.$disconnect());
+
+

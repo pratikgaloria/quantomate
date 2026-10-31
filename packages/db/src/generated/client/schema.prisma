@@ -94,7 +94,7 @@ model TradingAccount {
 }
 
 model TradingOrder {
-  id          String   @id @default(uuid())
+  id          String      @id @default(uuid())
   accountId   String
   symbol      String
   qty         Float
@@ -103,9 +103,11 @@ model TradingOrder {
   price       Float?
   status      String // "PENDING", "FILLED", "CANCELED", "REJECTED"
   filledPrice Float?
-  commission  Float    @default(0)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  commission  Float       @default(0)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  botId       String?     @map("bot_id")
+  bot         TradingBot? @relation(fields: [botId], references: [id], onDelete: Cascade)
 
   account TradingAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
 
@@ -113,13 +115,15 @@ model TradingOrder {
 }
 
 model TradingPosition {
-  id          String   @id @default(uuid())
+  id          String      @id @default(uuid())
   accountId   String
   symbol      String
   qty         Float
   entryPrice  Float
   marketPrice Float
-  updatedAt   DateTime @updatedAt
+  updatedAt   DateTime    @updatedAt
+  botId       String?     @map("bot_id")
+  bot         TradingBot? @relation(fields: [botId], references: [id], onDelete: Cascade)
 
   account TradingAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
 
@@ -160,6 +164,8 @@ model TradingBot {
   active              Boolean            @default(false)
   allocationSessionId String?            @map("allocation_session_id")
   allocationSession   AllocationSession? @relation(fields: [allocationSessionId], references: [id], onDelete: Cascade)
+  orders              TradingOrder[]
+  positions           TradingPosition[]
   createdAt           DateTime           @default(now())
   updatedAt           DateTime           @updatedAt
 

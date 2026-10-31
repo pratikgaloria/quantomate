@@ -7,8 +7,11 @@ export const PIVOT_TREND_DOWN = -1;
 export const PIVOT_TREND_NEUTRAL = 0;
 
 export class PivotTrend extends IndicatorBase<any, number> {
-  constructor(name = 'PivotTrend') {
-    super(name, {});
+  private readonly continuousTrend: boolean;
+
+  constructor(name = 'PivotTrend', params: { continuousTrend?: boolean | string } = {}) {
+    super(name, params);
+    this.continuousTrend = params.continuousTrend === true || params.continuousTrend === 'true';
   }
 
   calculate(series: BarSeries): Series<number> {
@@ -27,13 +30,27 @@ export class PivotTrend extends IndicatorBase<any, number> {
       const resistance = 2 * pivot - prevBar.low;
       const support = 2 * pivot - prevBar.high;
 
+      let trendVal = PIVOT_TREND_NEUTRAL;
       if (currentBar.close > resistance) {
-        result.push(PIVOT_TREND_UP);
+        trendVal = PIVOT_TREND_UP;
       } else if (currentBar.close < support) {
-        result.push(PIVOT_TREND_DOWN);
+        trendVal = PIVOT_TREND_DOWN;
       } else {
-        result.push(PIVOT_TREND_NEUTRAL);
+        if (this.continuousTrend && result.length > 0) {
+          // Find the last non-neutral trend in result
+          let lastTrend = PIVOT_TREND_NEUTRAL;
+          for (let k = result.length - 1; k >= 0; k--) {
+            if (result[k] !== PIVOT_TREND_NEUTRAL && !isNaN(result[k])) {
+              lastTrend = result[k];
+              break;
+            }
+          }
+          trendVal = lastTrend;
+        } else {
+          trendVal = PIVOT_TREND_NEUTRAL;
+        }
       }
+      result.push(trendVal);
     }
 
     return new Series(result);

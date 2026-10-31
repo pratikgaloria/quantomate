@@ -287,7 +287,8 @@ router.get("/positions", async (req: Request, res: Response) => {
         avgEntryPrice: pos.entryPrice,
         marketPrice: currentPrice,
         unrealizedPL: (currentPrice - pos.entryPrice) * pos.qty,
-        costBasis: pos.entryPrice * pos.qty
+        costBasis: pos.entryPrice * pos.qty,
+        botId: pos.botId || undefined
       };
     });
 
@@ -326,7 +327,8 @@ router.get("/orders", async (req: Request, res: Response) => {
       filledAt: ord.updatedAt,
       commissionPaid: ord.commission,
       symbol: ord.symbol,
-      side: ord.side
+      side: ord.side,
+      botId: ord.botId || undefined
     }));
 
     res.json({ success: true, data: orders });

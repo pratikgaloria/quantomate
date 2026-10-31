@@ -81,14 +81,17 @@ export const IndicatorChart: FC<IndicatorChartProps> = ({ data, activeIndicators
       const numSeparate = separateIndicators.length;
 
       // Main plot height configuration
-      let mainPlotHeight = '100%';
-      let separatePlotHeight = '20%';
+      let mainPlotHeight = '80%';
+      let volumePlotHeight = '20%';
+      let separatePlotHeight = '0%';
 
       if (numSeparate === 1) {
-        mainPlotHeight = '80%';
+        mainPlotHeight = '65%';
+        volumePlotHeight = '15%';
         separatePlotHeight = '20%';
       } else if (numSeparate > 1) {
-        mainPlotHeight = '70%';
+        mainPlotHeight = '55%';
+        volumePlotHeight = '15%';
         separatePlotHeight = `${Math.floor(30 / numSeparate)}%`;
       }
 
@@ -97,6 +100,27 @@ export const IndicatorChart: FC<IndicatorChartProps> = ({ data, activeIndicators
       mainPlot.height(mainPlotHeight);
       mainPlot.legend().align('right');
 
+      // Volume Plot (Index 1)
+      const volumePlot = chart.plot(1);
+      volumePlot.height(volumePlotHeight);
+      volumePlot.legend().enabled(false);
+
+      const volumeMapping = mainTable.mapAs({ value: 5 });
+      const volumeSeries = volumePlot.column(volumeMapping);
+      volumeSeries.name('Volume');
+      volumeSeries.pointWidth('40%');
+
+      const candleColorsMap = new Map<number, string>();
+      data.forEach(d => {
+        candleColorsMap.set(new Date(d.date).getTime(), d.close >= d.open ? '#26a69a' : '#ef5350');
+      });
+
+      volumeSeries.fill(function(this: any) {
+        const point = this as any;
+        return candleColorsMap.get(point.x) || '#26a69a';
+      });
+      volumeSeries.stroke(null);
+
       // OHLC series
       const ohlcSeries = mainPlot.ohlc(ohlcMapping);
       ohlcSeries.name('Price');
@@ -104,7 +128,7 @@ export const IndicatorChart: FC<IndicatorChartProps> = ({ data, activeIndicators
       ohlcSeries.fallingStroke('#ef5350', 1.5);
 
       // Track plot count
-      let plotCount = 1;
+      let plotCount = 2;
       const colors = ['#2196f3', '#ff9800', '#9c27b0', '#e91e63', '#4caf50', '#009688', '#03a9f4', '#795548'];
       let colorIdx = 0;
 

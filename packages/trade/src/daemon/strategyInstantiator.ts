@@ -34,11 +34,13 @@ export function instantiateStrategy(
         oversoldThreshold: params.oversoldThreshold ?? 30,
         overboughtThreshold: params.overboughtThreshold ?? 70,
       });
+    case "IndexMomentum":
     case "IndexOptionMomentum":
       return new IndexOptionMomentumStrategy(name, {
         fastPeriod: params.fastPeriod ?? 9,
         slowPeriod: params.slowPeriod ?? 20,
       });
+    case "IndexRsiReversion":
     case "IndexOptionRsiReversion":
       return new IndexOptionRsiReversionStrategy(name, {
         rsiPeriod: params.rsiPeriod ?? 14,
@@ -55,10 +57,12 @@ export function instantiateStrategy(
         atrPeriod: params.atrPeriod ?? 14,
         stopLossMultiplier: params.stopLossMultiplier ?? 2.0,
       });
+    case "VwapRvol":
     case "VwapRvolOption":
       return new VwapRvolOptionStrategy(name, {
         rvolThreshold: params.rvolThreshold ?? 2.0,
       });
+    case "VsaClimactic":
     case "VsaClimacticOption":
       return new VsaClimacticOptionStrategy(name, {
         bbPeriod: params.bbPeriod ?? 20,
@@ -66,10 +70,12 @@ export function instantiateStrategy(
         rvolThreshold: params.rvolThreshold ?? 2.0,
         bodyMultiplier: params.bodyMultiplier ?? 0.8,
       });
+    case "WeeklyAvwap":
     case "WeeklyAvwapOption":
       return new WeeklyAvwapOptionStrategy(name, {
         volumeSmaPeriod: params.volumeSmaPeriod ?? 20,
       });
+    case "ChandelierTrend":
     case "ChandelierTrendOption":
       return new ChandelierTrendOptionStrategy(name, {
         period: params.period ?? 22,

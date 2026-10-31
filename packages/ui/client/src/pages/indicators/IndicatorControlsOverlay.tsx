@@ -215,7 +215,7 @@ export const IndicatorControlsOverlay: FC<IndicatorControlsOverlayProps> = ({ st
                   title={ind.visible ? 'Hide' : 'Show'}
                   aria-label={ind.visible ? `Hide ${ind.name}` : `Show ${ind.name}`}
                 >
-                  <i className={ind.visible ? 'la la-eye' : 'la la-eye-slash'} />
+                  <i className={ind.visible ? 'la la-toggle-on' : 'la la-toggle-off'} />
                 </button>
                 <button
                   className="ind-legend-row-action"

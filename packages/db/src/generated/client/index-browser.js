@@ -192,7 +192,8 @@ exports.Prisma.TradingOrderScalarFieldEnum = {
   filledPrice: 'filledPrice',
   commission: 'commission',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  botId: 'botId'
 };
 
 exports.Prisma.TradingPositionScalarFieldEnum = {
@@ -202,7 +203,8 @@ exports.Prisma.TradingPositionScalarFieldEnum = {
   qty: 'qty',
   entryPrice: 'entryPrice',
   marketPrice: 'marketPrice',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  botId: 'botId'
 };
 
 exports.Prisma.SystemSettingScalarFieldEnum = {

@@ -44,7 +44,7 @@ export function prepareChartData(stockData: StockData[], report: any, strategyNa
 
     if (startTs && quoteTs < startTs) continue;
 
-    prices.push({ date: value.date, open: value.open, high: value.high, low: value.low, close: value.close });
+    prices.push({ date: value.date, open: value.open, high: value.high, low: value.low, close: value.close, volume: value.volume });
 
     let displayCapital = lastKnownCapital;
     if (position) {

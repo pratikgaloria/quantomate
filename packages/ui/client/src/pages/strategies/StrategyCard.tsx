@@ -1,4 +1,5 @@
 import { AVAILABLE_STRATEGIES } from './availableStrategies';
+import { Button } from '../../components/atoms';
 
 interface StrategyCardProps {
   strat: {
@@ -15,13 +16,30 @@ interface StrategyCardProps {
 }
 
 export function StrategyCard({ strat, handleOpenEdit, handleDelete }: StrategyCardProps) {
-  const baseName = AVAILABLE_STRATEGIES[strat.baseType]?.name || strat.baseType;
+  const oldBaseTypesMap: Record<string, string> = {
+    PivotTrendOption: 'Pivot Trend (Option)',
+    VwapRvolOption: 'VWAP + RVOL Option',
+    VsaClimacticOption: 'VSA Climactic Option',
+    WeeklyAvwapOption: 'Weekly AVWAP Option',
+    ChandelierTrendOption: 'Chandelier Trend Option',
+    IndexOptionMomentum: 'Index Option Momentum',
+    IndexOptionRsiReversion: 'Index Option RSI Reversion'
+  };
+  const baseName = AVAILABLE_STRATEGIES[strat.baseType]?.name || oldBaseTypesMap[strat.baseType] || strat.baseType;
+  const isOption = strat.parameters?.tradeOptions === true ||
+                   strat.baseType.includes('Option') ||
+                   strat.baseType === 'LongStraddle' ||
+                   strat.baseType === 'LongStrangle';
+
   return (
     <div className="strategy-item-card">
       <div className="strategy-card-main">
         <div className="strategy-header">
           <span className="strategy-name">{strat.name}</span>
-          <span className="timeframe-badge">{strat.interval}</span>
+          <div className="strategy-badges flex items-center gap-1">
+            {isOption && <span className="option-badge">Option</span>}
+            <span className="timeframe-badge">{strat.interval}</span>
+          </div>
         </div>
         <div className="strategy-meta">Base: <span className="base-type">{baseName}</span></div>
         <div className="strategy-params">
@@ -41,10 +59,12 @@ export function StrategyCard({ strat, handleOpenEdit, handleDelete }: StrategyCa
         </div>
       </div>
       <div className="strategy-actions">
-        <button onClick={() => handleOpenEdit(strat)}><i className="la la-edit" /> Edit</button>
-        <button className="btn-delete" onClick={() => handleDelete(strat.id, strat.name)}>
+        <Button variant="outline" size="sm" onClick={() => handleOpenEdit(strat)}>
+          <i className="la la-edit" /> Edit
+        </Button>
+        <Button variant="outline" className="btn-delete" size="sm" onClick={() => handleDelete(strat.id, strat.name)}>
           <i className="la la-trash" /> Delete
-        </button>
+        </Button>
       </div>
     </div>
   );

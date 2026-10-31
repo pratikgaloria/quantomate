@@ -33,7 +33,7 @@ export class PaperBroker implements IBroker {
     const dbPositions = await prisma.tradingPosition.findMany({ where: { accountId: account.id } });
     return dbPositions.map(pos => {
       const currentPrice = this.lastPrices.get(pos.symbol) || pos.entryPrice;
-      return { symbol: pos.symbol, qty: pos.qty, avgEntryPrice: pos.entryPrice, marketPrice: currentPrice, unrealizedPL: (currentPrice - pos.entryPrice) * pos.qty, costBasis: pos.entryPrice * pos.qty };
+      return { symbol: pos.symbol, qty: pos.qty, avgEntryPrice: pos.entryPrice, marketPrice: currentPrice, unrealizedPL: (currentPrice - pos.entryPrice) * pos.qty, costBasis: pos.entryPrice * pos.qty, botId: pos.botId || undefined };
     });
   }
 
@@ -41,7 +41,7 @@ export class PaperBroker implements IBroker {
     const account = await this.getOrCreateAccount();
     const dbOrders = await prisma.tradingOrder.findMany({ where: { accountId: account.id, ...(status ? { status } : {}) }, orderBy: { createdAt: 'desc' } });
     return dbOrders.map(ord => ({
-      id: ord.id, clientOrderId: ord.id, status: ord.status as OrderStatus, filledQty: ord.qty, avgFillPrice: ord.filledPrice || undefined, filledAt: ord.updatedAt, commissionPaid: ord.commission, symbol: ord.symbol, side: ord.side as any
+      id: ord.id, clientOrderId: ord.id, status: ord.status as OrderStatus, filledQty: ord.qty, avgFillPrice: ord.filledPrice || undefined, filledAt: ord.updatedAt, commissionPaid: ord.commission, symbol: ord.symbol, side: ord.side as any, botId: ord.botId || undefined
     }));
   }
 

@@ -8,6 +8,7 @@ interface PriceChartProps {
     high: number;
     low: number;
     close: number;
+    volume?: number;
   }>;
   trades: Array<{
     date: Date | string;
@@ -112,6 +113,7 @@ export const PriceChart: FC<PriceChartProps> = ({ data, trades, selectedTrade })
           high: d.high,
           low: d.low,
           close: d.close,
+          volume: d.volume || 0,
           fill: color,
           stroke: color,
         };
@@ -120,9 +122,13 @@ export const PriceChart: FC<PriceChartProps> = ({ data, trades, selectedTrade })
       // Create stock chart
       const chart = anychart.stock();
       
-      // Create plot
+      // Create price plot
       const plot = chart.plot(0);
-      plot.height('100%');
+      plot.height('80%');
+
+      // Create volume plot
+      const volumePlot = chart.plot(1);
+      volumePlot.height('20%');
 
       // Create OHLC series
       const ohlcSeries = plot.ohlc(ohlcData.map(d => [d.x, d.open, d.high, d.low, d.close]));
@@ -140,6 +146,22 @@ export const PriceChart: FC<PriceChartProps> = ({ data, trades, selectedTrade })
         const dataItem = ohlcData.find(d => d.x === point.x);
         return dataItem?.stroke || colorLossChart;
       }, 1);
+
+      // Create Volume series
+      const volumeSeries = volumePlot.column(ohlcData.map(d => [d.x, d.volume]));
+      volumeSeries.name('Volume');
+      volumeSeries.pointWidth('40%');
+
+      // Style Volume with custom colors
+      volumeSeries.fill(function(this: any) {
+        const point = this as any;
+        const dataItem = ohlcData.find(d => d.x === point.x);
+        if (dataItem) {
+          return dataItem.close >= dataItem.open ? colorProfitChart : colorLossChart;
+        }
+        return colorProfitChart;
+      });
+      volumeSeries.stroke(null);
 
       // Add entry markers
       const entryTrades = trades.filter(t => t.type === 'entry');
@@ -193,6 +215,7 @@ export const PriceChart: FC<PriceChartProps> = ({ data, trades, selectedTrade })
       // Configure chart formatting
       chart.padding(10, 0, 10, 0);
       chart.scroller().enabled(false);
+
       plot.legend().enabled(false);
       plot.yAxis().orientation('left');
       plot.yAxis().labels().position('inside');
@@ -200,6 +223,13 @@ export const PriceChart: FC<PriceChartProps> = ({ data, trades, selectedTrade })
       plot.yAxis().labels().fontSize(10).fontColor('#94a3b8');
       plot.yAxis().labels().offsetX(5);
       plot.yAxis().stroke('#e2e8f0');
+
+      volumePlot.legend().enabled(false);
+      volumePlot.yAxis().orientation('left');
+      volumePlot.yAxis().labels().position('inside');
+      volumePlot.yAxis().labels().fontSize(10).fontColor('#94a3b8');
+      volumePlot.yAxis().labels().offsetX(5);
+      volumePlot.yAxis().stroke('#e2e8f0');
 
       // Set container and draw
       chart.container(chartRef.current);

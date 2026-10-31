@@ -32,16 +32,22 @@ export function createStrategy(strategyId: string, parameters: Record<string, an
       return new LongStraddleStrategy('Long Straddle', parameters);
     case 'long-strangle':
       return new LongStrangleStrategy('Long Strangle', parameters);
+    case 'index-momentum':
     case 'index-option-momentum':
       return new IndexOptionMomentumStrategy('Index Option Momentum', parameters);
+    case 'index-rsi-reversion':
     case 'index-option-rsi-reversion':
       return new IndexOptionRsiReversionStrategy('Index Option RSI Reversion', parameters);
+    case 'vwap-rvol':
     case 'vwap-rvol-option':
       return new VwapRvolOptionStrategy('VWAP RVOL Option', parameters);
+    case 'vsa-climactic':
     case 'vsa-climactic-option':
       return new VsaClimacticOptionStrategy('VSA Climactic Option', parameters);
+    case 'weekly-avwap':
     case 'weekly-avwap-option':
       return new WeeklyAvwapOptionStrategy('Weekly AVWAP Option', parameters);
+    case 'chandelier-trend':
     case 'chandelier-trend-option':
       return new ChandelierTrendOptionStrategy('Chandelier Trend Option', parameters);
     default:
