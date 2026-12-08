@@ -1,10 +1,18 @@
 import { Button, Input, Select } from '../../components/atoms';
 import { BacktestState } from './useBacktest';
-import { getStrategyParamsSchema } from '../strategies/availableStrategies';
 
 interface BacktestControlsProps {
   state: BacktestState;
 }
+
+const CQS_OPTION_LABELS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  aflSetup: {
+    all: 'All setups', '1': 'DS Reject (+1)', '2': 'DR Break (+2)', '3': 'HS Reject (+3)', '4': 'HR Break (+4)',
+    '-1': 'DR Reject (−1)', '-2': 'DS Break (−2)', '-3': 'HR Reject (−3)', '-4': 'HS Break (−4)',
+  },
+  aflTradeMode: { setups: 'Condition + Setups', direct: 'Direct Trade' },
+  aflGatingMode: { manual: 'Manual', optimizer: 'Use optimizer codes' },
+};
 
 export function BacktestControls({ state }: BacktestControlsProps) {
   return (
@@ -39,7 +47,9 @@ export function BacktestControls({ state }: BacktestControlsProps) {
             label="Interval"
             value={state.interval}
             onChange={(e) => state.setInterval(e.target.value)}
+            disabled={state.selectedStrategy === 'cqs'}
           >
+            {state.selectedStrategy === 'cqs' && <option value="2m">2 Min (CQS)</option>}
             <option value="1d">Daily</option>
             <option value="1h">1 Hour</option>
             <option value="15m">15 Min</option>
@@ -105,10 +115,15 @@ export function BacktestControls({ state }: BacktestControlsProps) {
 
        {/* 2. Middle Section: In-Place Scrollable Parameters List */}
        <div className="controls-panel__middle">
-         {state.selectedStrategy && getStrategyParamsSchema(state.selectedStrategy).length > 0 && (
+         {(state.selectedStrategyMeta?.parameters.length ?? 0) > 0 && (
            <div className="parameters-list-container">
              <h3 className="text-xs font-semibold text-foreground/80 uppercase tracking-wider mb-2">Parameters</h3>
-             {getStrategyParamsSchema(state.selectedStrategy).map((param: any) => {
+             {(state.selectedStrategyMeta?.parameters ?? []).map((param: any) => {
+               if (state.selectedStrategy === 'cqs') {
+                 if (state.parameters.aflTradeMode === 'direct' && ['aflSetup', 'aflUsePresets'].includes(param.name)) return null;
+                 if (state.parameters.aflGatingMode === 'optimizer' && ['aflDailyFlow', 'aflHourlyLocations'].includes(param.name)) return null;
+               }
+               if (param.name === 'macroSeedDate' && state.parameters.macroPolicy !== 'provider-daily') return null;
                // Conditional visibility checks
                if (param.name === 'trendFilterInterval' && !state.parameters.useTrendFilter) {
                  return null;
@@ -168,7 +183,7 @@ export function BacktestControls({ state }: BacktestControlsProps) {
                    >
                      {param.options?.map((opt: string) => (
                        <option key={opt} value={opt}>
-                         {opt.charAt(0).toUpperCase() + opt.slice(1)}
+                         {CQS_OPTION_LABELS[param.name]?.[opt] ?? opt.charAt(0).toUpperCase() + opt.slice(1)}
                        </option>
                      ))}
                    </Select>

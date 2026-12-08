@@ -6,3 +6,4 @@ export * from './strategy';
 export * from './position';
 export * from './backtest';
 
+export * from './replay';

@@ -13,3 +13,4 @@ export * from './longStraddleStrategy';
 export * from './longStrangleStrategy';
 export * from './indexOptionMomentumStrategy';
 export * from './indexOptionRsiReversionStrategy';
+export * from './cqs';

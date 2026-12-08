@@ -1,6 +1,6 @@
 .trade-list {
   .no-trades {
-    color: #999;
+    color: hsl(var(--muted-foreground));
     font-style: italic;
     padding: 1.5rem;
     text-align: center;
@@ -8,6 +8,7 @@
   }
 
   .table-container {
+    min-width: 0;
     overflow-x: auto;
     border-radius: 0;
     border: 1px solid hsl(var(--border));
@@ -17,36 +18,39 @@
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.78rem;
+    font-size: 0.72rem;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+
+    th, td {
+      padding: 0.28rem 0.35rem;
+      white-space: nowrap;
+    }
 
     thead {
       background: hsl(var(--muted) / 0.2);
       
       th {
-        padding: 0.35rem 0.5rem;
         text-align: left;
         font-weight: 600;
-        font-size: 0.68rem;
+        font-size: 0.66rem;
         color: hsl(var(--muted-foreground));
         text-transform: uppercase;
         letter-spacing: 0.05em;
         border-bottom: 1px solid hsl(var(--border));
-        white-space: nowrap;
       }
     }
 
     tbody {
       tr {
         border-bottom: 1px solid hsl(var(--border) / 0.5);
-        transition: background-color 0.1s;
 
         &:hover {
           background-color: hsl(var(--muted) / 0.15);
         }
 
         &.selected-row {
-          background-color: rgba(148, 163, 184, 0.15) !important;
-          border-left: 3px solid #94a3b8 !important;
+          background-color: hsl(var(--accent));
         }
 
         &:last-child {
@@ -55,7 +59,6 @@
       }
 
       td {
-        padding: 0.35rem 0.5rem;
         color: hsl(var(--foreground));
 
         &.profit {
@@ -68,55 +71,6 @@
           font-weight: 500;
         }
       }
-    }
-  }
-
-  .exit-reason {
-    display: inline-block;
-    padding: 0.12rem 0.3rem;
-    border-radius: 0;
-    font-size: 0.68rem;
-    font-weight: 500;
-    border: 1px solid transparent;
-
-    &.exit-reason-stop-loss {
-      background: var(--color-exit-sl-bg);
-      color: var(--color-exit-sl);
-      border-color: var(--color-exit-sl-border);
-    }
-
-    &.exit-reason-take-profit {
-      background: var(--color-exit-tp-bg);
-      color: var(--color-exit-tp);
-      border-color: var(--color-exit-tp-border);
-    }
-
-    &.exit-reason-strategy {
-      background: var(--color-exit-strat-bg);
-      color: var(--color-exit-strat);
-      border-color: var(--color-exit-strat-border);
-    }
-  }
-
-  .direction-label {
-    display: inline-block;
-    padding: 0.15rem 0.4rem;
-    border-radius: 0;
-    font-size: 0.72rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    border-left: 3px solid transparent;
-
-    &.long {
-      background: var(--color-profit-bg);
-      color: var(--color-profit);
-      border-left-color: var(--color-profit);
-    }
-
-    &.short {
-      background: var(--color-loss-bg);
-      color: var(--color-loss);
-      border-left-color: var(--color-loss);
     }
   }
 }

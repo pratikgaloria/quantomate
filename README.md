@@ -102,3 +102,14 @@ const myStrategy = new Strategy('SMA Cross', {
 - [ ] Advanced Strategy Builder UI
 - [ ] Real-time Data Adapters (Websockets)
 - [ ] Live Trading Execution (Brokers Integration)
+
+## CQS research backtesting
+
+CQS uses the eight AFL setups and their preset gates for NIFTY 50. The backtest
+checks entries at the two-minute close, checks stops at each one-minute close,
+fills at the next open, and squares off at 15:20 IST.
+
+Select **CQS** on the Backtest page or use `npm run backtest:cqs`.
+See the [AFL backtest and dataset guide](docs/cqs_afl_usage.md) and
+[historical-data setup and import](docs/cqs_history_data.md). The optional
+provider-daily price policy uses a fixed macro seed across compared runs.

@@ -44,6 +44,19 @@ export function useBacktest() {
 
   const handleStrategyChange = (strategyId: string) => {
     setSelectedStrategy(strategyId);
+    if (strategyId === 'cqs') {
+      setInterval('2m');
+      setSymbol('^NSEI');
+      setPeriodRange('custom');
+      const end = new Date();
+      const start = new Date(end);
+      start.setDate(start.getDate() - 2);
+      const fmt = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+      setStartDate(fmt(start));
+      setEndDate(fmt(end));
+    } else if (interval === '2m') {
+      setInterval('1d');
+    }
     const strategy = strategies.find((s) => s.id === strategyId);
     if (strategy) {
       const defaultParams: Record<string, any> = {};
@@ -102,6 +115,10 @@ export function useBacktest() {
         stock: { symbol, startDate, endDate, interval },
       };
       const response = await axios.post<BacktestResponse>("/api/backtest", req);
+      if (req.strategyId === 'cqs' && response.data.research?.strategyVariant !== 'afl-presets') {
+        setError('The API returned an older CQS strategy. Restart Quantomate with the current code, then rerun.');
+        return;
+      }
       setResult(response.data);
     } catch (err: any) {
       setError(

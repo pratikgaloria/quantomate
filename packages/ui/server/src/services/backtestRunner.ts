@@ -5,6 +5,9 @@ import { getIndicatorsForStrategy } from './indicatorFactory';
 import { runSimulation } from './simulation';
 import { prepareChartData } from './chartDataBuilder';
 import { calculateSharpeRatio } from './sharpeRatio';
+import { fetchCQSMarketData } from './cqs/marketData';
+import { runCQSBacktest } from './cqs/runCQSBacktest';
+import { resolveCQSMacroPolicy } from './cqs/macroPolicy';
 export { createStrategy, getWarmupDate, getIndicatorsForStrategy };
 
 interface BacktestRequest {
@@ -15,6 +18,18 @@ interface BacktestRequest {
 
 export async function runBacktest(request: BacktestRequest) {
   const { strategyId, parameters, stock, config } = request;
+  if (strategyId === 'cqs') {
+    if (stock.interval !== '2m') throw new Error('CQS uses fixed 2-minute decisions from 1-minute source candles; select the CQS 2-minute interval');
+    const macroPolicy = resolveCQSMacroPolicy(parameters.macroPolicy, parameters.macroSeedDate);
+    const data = await fetchCQSMarketData(stock.symbol, stock.startDate, stock.endDate, parameters.historySource ?? 'auto', macroPolicy);
+    return runCQSBacktest(data, {
+      capital: config?.capital ?? parameters.initialCapital,
+      quantity: parameters.quantity,
+      slippageRate: parameters.slippageRate,
+      commissionPerOrder: parameters.commissionPerOrder,
+      commissionPerUnit: parameters.commissionPerUnit,
+    }, parameters);
+  }
   const interval = stock.interval || '1d';
 
   // Adjust dates and fetch main timeframe data
