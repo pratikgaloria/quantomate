@@ -19,3 +19,6 @@ export * from './providers/TradierDataProvider';
 
 
 
+export * from './aggregation';
+export * from './cqs';
+export * from './history';

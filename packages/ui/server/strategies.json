@@ -751,6 +751,145 @@
           "description": "Execute over derivatives"
         }
       ]
+    },
+    {
+      "id": "cqs",
+      "name": "CQS",
+      "description": "NIFTY multi-timeframe point-model research with confirmed trends. Select a price policy and optional half booking at T1 (requires provider-daily and at least two quantity steps).",
+      "parameters": [
+        {
+          "name": "historySource",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            "auto",
+            "kite",
+            "yahoo",
+            "cache"
+          ],
+          "description": "History source (Kite for archived ranges)"
+        },
+        {
+          "name": "entryTrigger",
+          "type": "select",
+          "default": "persistent",
+          "options": [
+            "persistent",
+            "setup-edge"
+          ],
+          "description": "Entry trigger (setup-edge experiment requires provider-daily)"
+        },
+        {
+          "name": "macroPolicy",
+          "type": "select",
+          "default": "baseline-mixed",
+          "options": [
+            "baseline-mixed",
+            "provider-daily"
+          ],
+          "description": "Daily/weekly price policy (separate research variants)"
+        },
+        {
+          "name": "macroSeedDate",
+          "type": "string",
+          "default": "2026-01-01",
+          "description": "Fixed macro seed date (YYYY-MM-DD; keep identical across comparisons)"
+        },
+        {
+          "name": "target1Booking",
+          "type": "select",
+          "default": "none",
+          "options": [
+            "none",
+            "half"
+          ],
+          "description": "Target 1 booking (half requires provider-daily)"
+        },
+        {
+          "name": "quantityStep",
+          "type": "number",
+          "default": 1,
+          "min": 0.000001,
+          "description": "Quantity step (model units; half booking needs at least two steps)"
+        },
+        {
+          "name": "direction",
+          "description": "Trading direction",
+          "type": "select",
+          "default": "both",
+          "options": [
+            "long",
+            "short",
+            "both"
+          ]
+        },
+        {
+          "name": "initialCapital",
+          "description": "Initial model capital (INR)",
+          "type": "number",
+          "default": 100000,
+          "min": 1
+        },
+        {
+          "name": "quantity",
+          "description": "Model units (INR 1 per point per unit)",
+          "type": "number",
+          "default": 1,
+          "min": 1
+        },
+        {
+          "name": "slippageRate",
+          "description": "Adverse slippage rate (assumed)",
+          "type": "number",
+          "default": 0.0001,
+          "min": 0.000001
+        },
+        {
+          "name": "commissionPerOrder",
+          "description": "Assumed cost per executed order",
+          "type": "number",
+          "default": 1,
+          "min": 0
+        },
+        {
+          "name": "commissionPerUnit",
+          "description": "Assumed cost per unit",
+          "type": "number",
+          "default": 0,
+          "min": 0
+        },
+        {
+          "name": "stopBufferPoints",
+          "description": "Stop buffer (points)",
+          "type": "number",
+          "default": 15,
+          "min": 0
+        },
+        {
+          "name": "touchTolerancePoints",
+          "description": "Level touch tolerance (points)",
+          "type": "number",
+          "default": 10,
+          "min": 0
+        },
+        {
+          "name": "minimumBreakoutRoomPoints",
+          "description": "Minimum breakout room (points)",
+          "type": "number",
+          "default": 25,
+          "min": 0
+        },
+        {
+          "name": "trailingActivationPoints",
+          "description": "Trailing activation distance (points)",
+          "type": "number",
+          "default": 20,
+          "min": 0
+        }
+      ],
+      "capabilities": [
+        "backtest"
+      ]
     }
   ]
 }

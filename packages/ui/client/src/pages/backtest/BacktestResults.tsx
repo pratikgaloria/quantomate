@@ -29,6 +29,36 @@ export function BacktestResults({ state }: BacktestResultsProps) {
             </div>
           )}
 
+          {state.result.research && (
+            <div className="zero-trades-tip" role="note">
+              <div>
+                <strong>CQS research:</strong> underlying-point research with assumed costs and slippage.
+                {state.result.research.partialExitPolicy
+                  ? ` Target 1 requests half booking with quantity step ${state.result.research.partialExitPolicy.quantityStep}; ${state.result.report.partialExitFills ?? 0} partial fills executed (circles on the price chart).`
+                  : ' Target 1 tightens the stop without selling half the position.'} No option premium or futures margin is modeled.
+                <br />
+                Coverage: {state.result.research.coverage.firstSession} to {state.result.research.coverage.lastSession} ·
+                {' '}{state.result.research.coverage.sessions} sessions. Decisions use exchange time (Asia/Kolkata);
+                chart times follow your browser. Monetary amounts assume ₹1 per point per unit.
+                <br />Variant: {state.result.research.variant}.
+                {state.result.research.entryTriggerPolicy === 'setup-edge' && <><br />Entries require a newly valid setup;
+                  {' '}{state.result.research.suppressedEntryDecisions ?? 0} persistent-signal decisions skipped.</>}
+                {state.result.research.dailyPriceBasis && <><br />Daily/weekly prices: {state.result.research.dailyPriceBasis}.</>}
+                {state.result.research.macroPolicy?.seedDate && <> Fixed macro seed: {state.result.research.macroPolicy.seedDate}.</>}
+                {state.result.research.macroAvailability && <><br />Availability: {state.result.research.macroAvailability}.</>}
+                {state.result.research.provenance && (
+                  <>
+                    <br />History: {state.result.research.provenance.source}.
+                    {state.result.research.provenance.archive && (
+                      <> Reused {state.result.research.provenance.archive.minuteCacheHits} saved sessions;
+                        downloaded {state.result.research.provenance.archive.fetchedMinuteDates} sessions.</>
+                    )}
+                  </>
+                )}
+              </div>
+            </div>
+          )}
+
           {/* Row 1: Metric Cards directly on grey background */}
           <BacktestMetrics result={state.result} />
 
@@ -37,6 +67,7 @@ export function BacktestResults({ state }: BacktestResultsProps) {
             <div className="column-left">
               <TradeList
                 trades={state.result.report.trades}
+                currency={state.result.report.currency}
                 initialCapital={state.result.report.initialCapital}
                 periodRange={state.periodRange}
                 selectedTrade={selectedTrade}
@@ -54,7 +85,7 @@ export function BacktestResults({ state }: BacktestResultsProps) {
                 </div>
               </Card>
 
-              <Card title="Equity Curve ($)" className="h-[520px]">
+              <Card title="Equity Curve (%)" className="h-[520px]">
                 <div className="chart-inner-wrapper">
                   <EquityCurve
                     data={state.result.chartData.equity}
@@ -70,7 +101,7 @@ export function BacktestResults({ state }: BacktestResultsProps) {
           <div className="backtest-dashboard-row-two">
             <Card title="Trade Analysis" className="h-[420px]">
               <div className="chart-inner-wrapper">
-                <TradeAnalysisChart data={state.result.chartData.prices} trades={state.result.report.trades} />
+                <TradeAnalysisChart data={state.result.chartData.prices} trades={state.result.report.trades} currency={state.result.report.currency} />
               </div>
             </Card>
 

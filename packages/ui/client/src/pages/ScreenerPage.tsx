@@ -30,7 +30,8 @@ export function ScreenerPage() {
   const loadStrategies = async () => {
     try {
       const response = await axios.get('/api/strategies');
-      setStrategies(response.data.strategies);
+      setStrategies(response.data.strategies.filter((strategy: StrategyMetadata) =>
+        !strategy.capabilities || strategy.capabilities.includes('scan')));
     } catch (err: any) {
       setError('Failed to load strategies: ' + err.message);
     }

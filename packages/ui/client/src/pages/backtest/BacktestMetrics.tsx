@@ -1,3 +1,5 @@
+import { formatBacktestAmount } from '../../utils/backtestPositions';
+
 interface BacktestMetricsProps {
   result: any;
 }
@@ -6,35 +8,9 @@ export function BacktestMetrics({ result }: BacktestMetricsProps) {
   const r = result.report;
   const isPos = r.returns >= 0;
 
-  // Group trades into positions (entry + exit pairs) to calculate win/loss contribution
-  let totalWinPnL = 0;
-  let totalLossPnL = 0;
-  
-  const trades = r.trades || [];
-  for (let i = 0; i < trades.length; i++) {
-    const trade = trades[i];
-    if (trade.type === 'entry' && i + 1 < trades.length) {
-      const exitTrade = trades[i + 1];
-      if (exitTrade.type === 'exit') {
-        const isShort = !!trade.short;
-        const entryPrice = trade.tradedValue;
-        const exitPrice = exitTrade.tradedValue;
-        
-        // Correct P&L: For long (exit - entry), for short (entry - exit)
-        const profitLoss = isShort ? entryPrice - exitPrice : exitPrice - entryPrice;
-        
-        if (profitLoss > 0) {
-          totalWinPnL += profitLoss;
-        } else {
-          totalLossPnL += profitLoss;
-        }
-        i++; // Skip exit trade
-      }
-    }
-  }
-
-  const formattedWin = totalWinPnL > 0 ? `+$${totalWinPnL.toFixed(2)}` : `$0.00`;
-  const formattedLoss = totalLossPnL < 0 ? `-$${Math.abs(totalLossPnL).toFixed(2)}` : `$0.00`;
+  const money = (value: number) => formatBacktestAmount(value, r.currency);
+  const formattedWin = money(r.profit);
+  const formattedLoss = money(-r.loss);
 
   return (
     <div className="metrics-grid">
@@ -45,7 +21,7 @@ export function BacktestMetrics({ result }: BacktestMetricsProps) {
             {r.returnsPercentage.toFixed(2)}%
           </span>
           <span className="metric-detail">
-            {isPos ? '+' : ''}${r.returns.toFixed(2)}
+            {isPos ? '+' : ''}{money(r.returns)}
           </span>
         </div>
       </div>
@@ -66,10 +42,10 @@ export function BacktestMetrics({ result }: BacktestMetricsProps) {
         <span className="metric-label">Capital (Req / End)</span>
         <div className="metric-row">
           <span className="metric-value">
-            ${r.initialCapital.toFixed(2)}
+            {money(r.initialCapital)}
           </span>
           <span className="metric-detail">
-            / ${r.finalCapital.toFixed(2)}
+            / {money(r.finalCapital)}
           </span>
         </div>
       </div>
@@ -78,10 +54,10 @@ export function BacktestMetrics({ result }: BacktestMetricsProps) {
         <span className="metric-label">Other Costs</span>
         <div className="metric-row">
           <span className="metric-value">
-            ${(r.totalCommissions + r.totalSlippage).toFixed(2)}
+            {money(r.totalCommissions + r.totalSlippage)}
           </span>
           <span className="metric-detail">
-            Comm: ${r.totalCommissions.toFixed(2)} | Slip: ${r.totalSlippage.toFixed(2)}
+            Comm: {money(r.totalCommissions)} | Slip: {money(r.totalSlippage)}
           </span>
         </div>
       </div>
@@ -120,7 +96,7 @@ export function BacktestMetrics({ result }: BacktestMetricsProps) {
         <span className="metric-label">Sharpe Ratio</span>
         <div className="metric-row">
           <span className="metric-value">
-            {r.sharpeRatio !== undefined ? r.sharpeRatio.toFixed(2) : 'N/A'}
+            {Number.isFinite(r.sharpeRatio) ? r.sharpeRatio.toFixed(2) : 'N/A'}
           </span>
         </div>
       </div>

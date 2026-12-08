@@ -102,3 +102,24 @@ const myStrategy = new Strategy('SMA Cross', {
 - [ ] Advanced Strategy Builder UI
 - [ ] Real-time Data Adapters (Websockets)
 - [ ] Live Trading Execution (Brokers Integration)
+
+## CQS research backtesting
+
+CQS phase one uses the shared chronological replay engine with next-open fills,
+protective stops, explicit friction, session-aligned timeframes and reconciled
+accounting. It is available in the Backtest UI and through `npm run backtest:cqs`.
+See [CQS usage and dataset format](docs/cqs_phase1_usage.md),
+[workflow](docs/cqs_workflow.md), and
+[existing-strategy migration](docs/replay_migration_guide.md).
+
+The initial variant models NIFTY underlying points and keeps the full quantity
+after target one; it does not model option premiums or partial exits.
+
+Longer CQS ranges use the new historical archive and an explicit Kite/recent-Yahoo
+source. See [historical-data setup and import](docs/cqs_history_data.md).
+
+CQS also supports an opt-in provider-daily research variant with a fixed macro seed and explicit daily/weekly availability. See [the policy, six-month comparison and usage](docs/cqs_macro_price_policy.md).
+
+CQS v3 adds optional half booking at T1 on the provider-daily variant, backed by reusable quantity-stepped replay accounting and multi-exit UI summaries. See [the partial-exit contract, comparison and usage](docs/cqs_partial_exits.md). Existing no-partial defaults remain available.
+
+CQS v4/v5 add an optional fresh-signal entry experiment (`--entry-trigger setup-edge`) on the provider-daily variants. See [the fixed rules, comparison and manual UI checks](docs/cqs_entry_trigger_experiment.md).

@@ -6,7 +6,7 @@
         "dev": "ts-node src/index.ts",
         "build": "tsc",
         "start": "node dist/index.js",
-        "test": "tsx src/__tests__/priceDataService.test.ts"
+        "test": "ts-node src/__tests__/priceDataService.test.ts && ts-node src/__tests__/cqsBacktest.test.ts && ts-node src/__tests__/cqsHistory.test.ts"
     },
     "dependencies": {
         "@quantomate/core": "file:../../core",

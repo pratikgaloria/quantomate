@@ -1,14 +1,7 @@
 import { FC, useEffect, useRef } from 'react';
 import * as anychart from 'anychart';
 import './TradeAnalysisChart.scss';
-
-interface Trade {
-  type: 'entry' | 'exit';
-  tradedValue: number;
-  date: string;
-  short?: boolean;
-  exitReason?: string;
-}
+import { BacktestFill, buildBacktestPositions, formatBacktestAmount } from '../../utils/backtestPositions';
 
 interface PriceBar {
   date: Date | string;
@@ -20,48 +13,21 @@ interface PriceBar {
 
 interface TradeAnalysisChartProps {
   data: PriceBar[];
-  trades: Trade[];
+  trades: BacktestFill[];
+  currency?: string;
 }
 
-export const TradeAnalysisChart: FC<TradeAnalysisChartProps> = ({ data: prices, trades }) => {
+export const TradeAnalysisChart: FC<TradeAnalysisChartProps> = ({ data: prices, trades, currency = 'USD' }) => {
   const chartRef = useRef<HTMLDivElement>(null);
   const chartInstance = useRef<any>(null);
 
-  // Group trades into positions
-  const positions: Array<{
-    profitLoss: number;
-    profitLossPercent: number;
-    bars: number;
-  }> = [];
-
-  for (let i = 0; i < trades.length; i++) {
-    const trade = trades[i];
-    if (trade.type === 'entry' && i + 1 < trades.length) {
-      const exitTrade = trades[i + 1];
-      if (exitTrade.type === 'exit') {
-        const isShort = !!trade.short;
-        const entryPrice = trade.tradedValue;
-        const exitPrice = exitTrade.tradedValue;
-        const profitLoss = isShort ? entryPrice - exitPrice : exitPrice - entryPrice;
-        const profitLossPercent = entryPrice > 0 ? (profitLoss / entryPrice) * 100 : 0;
-
-        // Count bars in trade
-        const entryTime = new Date(trade.date).getTime();
-        const exitTime = new Date(exitTrade.date).getTime();
-        const barsCount = prices.filter(p => {
-          const t = new Date(p.date).getTime();
-          return t >= entryTime && t <= exitTime;
-        }).length;
-
-        positions.push({
-          profitLoss,
-          profitLossPercent,
-          bars: barsCount,
-        });
-        i++; // Skip exit
-      }
-    }
-  }
+  const positions = buildBacktestPositions(trades).map(position => ({
+    ...position,
+    bars: prices.filter(price => {
+      const timestamp = new Date(price.date).getTime();
+      return timestamp >= new Date(position.entryDate).getTime() && timestamp <= new Date(position.exitDate).getTime();
+    }).length,
+  }));
 
   const totalTrades = positions.length;
   const winners = positions.filter(p => p.profitLossPercent >= 0);
@@ -220,7 +186,7 @@ export const TradeAnalysisChart: FC<TradeAnalysisChartProps> = ({ data: prices, 
         <div className="analysis-stat">
           <span className="stat-label">Average PnL</span>
           <span className={`stat-value ${avgPnLValue >= 0 ? 'positive' : 'negative'}`}>
-            {avgPnLValue >= 0 ? '+' : ''}${avgPnLValue.toFixed(2)} ({avgPnLPercent.toFixed(2)}%)
+            {avgPnLValue >= 0 ? '+' : ''}{formatBacktestAmount(avgPnLValue, currency)} ({avgPnLPercent.toFixed(2)}%)
           </span>
         </div>
         <div className="analysis-stat">

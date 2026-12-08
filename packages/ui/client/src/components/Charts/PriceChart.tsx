@@ -14,7 +14,7 @@ interface PriceChartProps {
     date: Date | string;
     type: 'entry' | 'exit';
     price: number;
-    exitReason?: 'stop-loss' | 'take-profit' | 'strategy';
+    exitReason?: 'stop-loss' | 'take-profit' | 'partial-take-profit' | 'strategy';
   }>;
   selectedTrade?: {
     entryDate: Date | string;
@@ -182,15 +182,17 @@ export const PriceChart: FC<PriceChartProps> = ({ data, trades, selectedTrade })
       // Add exit markers (grouped by exit reason to avoid creating multiple series)
       const exitTrades = trades.filter(t => t.type === 'exit');
       
-      const exitReasons: Array<'stop-loss' | 'take-profit' | 'strategy'> = ['stop-loss', 'take-profit', 'strategy'];
+      const exitReasons = ['stop-loss', 'take-profit', 'partial-take-profit', 'strategy'] as const;
       const exitColors = {
         'stop-loss': colorExitSL,
         'take-profit': colorExitTP,
+        'partial-take-profit': colorExitTP,
         'strategy': colorExitStrat
       };
       const exitNames = {
         'stop-loss': 'Stop-Loss Exit',
         'take-profit': 'Take-Profit Exit',
+        'partial-take-profit': 'T1 Partial Exit',
         'strategy': 'Strategy Exit'
       };
 
@@ -203,7 +205,7 @@ export const PriceChart: FC<PriceChartProps> = ({ data, trades, selectedTrade })
           ]);
           const exitMarker = plot.marker(exitData);
           exitMarker.name(exitNames[reason]);
-          exitMarker.type('triangle-down');
+          exitMarker.type(reason === 'partial-take-profit' ? 'circle' : 'triangle-down');
           const color = exitColors[reason];
           exitMarker.fill(color);
           exitMarker.stroke(null);

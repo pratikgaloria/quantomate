@@ -1,70 +1,19 @@
 import { FC } from 'react';
 import { Card } from './atoms';
 import './TradeList.scss';
-
-interface Trade {
-  type: 'entry' | 'exit';
-  tradedValue: number;
-  date: string;
-  short?: boolean;
-  exitReason?: string;
-}
+import { BacktestFill, buildBacktestPositions, formatBacktestAmount } from '../utils/backtestPositions';
 
 interface TradeListProps {
-  trades: Trade[];
+  trades: BacktestFill[];
+  currency?: string;
   initialCapital?: number;
   periodRange?: string;
   selectedTrade?: { id: number; entryDate: string; exitDate: string } | null;
   onSelectTrade?: (trade: { id: number; entryDate: string; exitDate: string } | null) => void;
 }
 
-export const TradeList: FC<TradeListProps> = ({ trades, initialCapital, periodRange, selectedTrade, onSelectTrade }) => {
-  // Group trades into positions (entry + exit pairs) and track cumulative account value
-  let currentCapital = initialCapital ?? 10000;
-  const positions: Array<{
-    id: number;
-    entryDate: string;
-    entryPrice: number;
-    exitDate: string;
-    exitPrice: number;
-    exitReason: string;
-    isShort: boolean;
-    profitLoss: number;
-    profitLossPercent: number;
-    cumulativeValue: number;
-  }> = [];
-
-  for (let i = 0; i < trades.length; i++) {
-    const trade = trades[i];
-    if (trade.type === 'entry' && i + 1 < trades.length) {
-      const exitTrade = trades[i + 1];
-      if (exitTrade.type === 'exit') {
-        const isShort = !!trade.short;
-        const entryPrice = trade.tradedValue;
-        const exitPrice = exitTrade.tradedValue;
-        
-        // Correct P&L: For long (exit - entry), for short (entry - exit)
-        const profitLoss = isShort ? entryPrice - exitPrice : exitPrice - entryPrice;
-        const profitLossPercent = (profitLoss / entryPrice) * 100;
-
-        currentCapital += profitLoss;
-
-        positions.push({
-          id: 100 + positions.length,
-          entryDate: trade.date,
-          entryPrice,
-          exitDate: exitTrade.date,
-          exitPrice,
-          exitReason: exitTrade.exitReason || 'strategy',
-          isShort,
-          profitLoss,
-          profitLossPercent,
-          cumulativeValue: currentCapital,
-        });
-        i++; // Skip the exit trade
-      }
-    }
-  }
+export const TradeList: FC<TradeListProps> = ({ trades, initialCapital, periodRange, selectedTrade, onSelectTrade, currency = 'USD' }) => {
+  const positions = buildBacktestPositions(trades, initialCapital);
 
   const formatCustomDate = (dateStr: string) => {
     const d = new Date(dateStr);
@@ -127,7 +76,7 @@ export const TradeList: FC<TradeListProps> = ({ trades, initialCapital, periodRa
                   <th>Period</th>
                   <th>Price</th>
                   <th>Direction</th>
-                  <th>P&L ($)</th>
+                  <th>P&L</th>
                   <th>P&L (%)</th>
                   <th>Cumulative Value</th>
                   <th>Exit Reason</th>
@@ -156,8 +105,9 @@ export const TradeList: FC<TradeListProps> = ({ trades, initialCapital, periodRa
                         : `${formatCustomDate(position.entryDate)} - ${formatCustomDate(position.exitDate)}`
                       }
                     </td>
-                    <td>
-                      ${position.entryPrice?.toFixed(2) ?? '0.00'} - ${position.exitPrice?.toFixed(2) ?? '0.00'}
+                    <td title={position.exitLegs.map(leg => `${formatFullDate(leg.date)}: ${leg.shares ?? position.quantity} @ ${leg.tradedValue.toFixed(2)}; ${leg.reason ?? leg.exitReason ?? 'exit'}`).join('\n')}>
+                      {position.entryPrice.toFixed(2)} - {position.exitPrice.toFixed(2)}
+                      {position.exitLegs.length > 1 && <small> (avg; {position.exitLegs.length} exits)</small>}
                     </td>
                     <td>
                       <span className={`direction-label ${position.isShort ? 'short' : 'long'}`}>
@@ -165,13 +115,13 @@ export const TradeList: FC<TradeListProps> = ({ trades, initialCapital, periodRa
                       </span>
                     </td>
                     <td className={position.profitLoss >= 0 ? 'profit' : 'loss'}>
-                      ${position.profitLoss?.toFixed(2) ?? '0.00'}
+                      {formatBacktestAmount(position.profitLoss, currency)}
                     </td>
                     <td className={position.profitLoss >= 0 ? 'profit' : 'loss'}>
                       {position.profitLossPercent?.toFixed(2) ?? '0.00'}%
                     </td>
                     <td>
-                      ${position.cumulativeValue?.toFixed(2) ?? '0.00'}
+                      {formatBacktestAmount(position.cumulativeValue, currency)}
                     </td>
                     <td>
                       <span className={`exit-reason ${getExitReasonClass(position.exitReason)}`}>

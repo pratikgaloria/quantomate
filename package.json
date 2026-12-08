@@ -11,7 +11,10 @@
     "cli": "npm run cli -w @quantomate/trade --",
     "mcp": "npm run dev -w @quantomate/mcp",
     "mcp:build": "npm run build -w @quantomate/mcp",
-    "mcp:start": "npm run start -w @quantomate/mcp"
+    "mcp:start": "npm run start -w @quantomate/mcp",
+    "backtest:cqs": "ts-node --project packages/ui/server/tsconfig.json packages/ui/server/src/scripts/cqsBacktest.ts",
+    "history:import": "ts-node --project packages/ui/server/tsconfig.json packages/ui/server/src/scripts/importCQSHistory.ts",
+    "backtest:cqs:audit": "ts-node --project packages/ui/server/tsconfig.json packages/ui/server/src/scripts/auditCQSBacktest.ts"
   },
   "keywords": [],
   "author": "",

@@ -10,7 +10,7 @@
         "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
         "build:client": "cd client && npm run build",
         "build": "npm run fetch-strategies && npm run build:client",
-        "test": "npm run test --prefix server"
+        "test": "npm run test --prefix server && npm run test --prefix client"
     },
     "devDependencies": {
         "concurrently": "^8.2.2",

@@ -1,6 +1,5 @@
 import { Button, Input, Select } from '../../components/atoms';
 import { BacktestState } from './useBacktest';
-import { getStrategyParamsSchema } from '../strategies/availableStrategies';
 
 interface BacktestControlsProps {
   state: BacktestState;
@@ -39,7 +38,9 @@ export function BacktestControls({ state }: BacktestControlsProps) {
             label="Interval"
             value={state.interval}
             onChange={(e) => state.setInterval(e.target.value)}
+            disabled={state.selectedStrategy === 'cqs'}
           >
+            {state.selectedStrategy === 'cqs' && <option value="2m">2 Min (CQS)</option>}
             <option value="1d">Daily</option>
             <option value="1h">1 Hour</option>
             <option value="15m">15 Min</option>
@@ -105,10 +106,12 @@ export function BacktestControls({ state }: BacktestControlsProps) {
 
        {/* 2. Middle Section: In-Place Scrollable Parameters List */}
        <div className="controls-panel__middle">
-         {state.selectedStrategy && getStrategyParamsSchema(state.selectedStrategy).length > 0 && (
+         {(state.selectedStrategyMeta?.parameters.length ?? 0) > 0 && (
            <div className="parameters-list-container">
              <h3 className="text-xs font-semibold text-foreground/80 uppercase tracking-wider mb-2">Parameters</h3>
-             {getStrategyParamsSchema(state.selectedStrategy).map((param: any) => {
+             {(state.selectedStrategyMeta?.parameters ?? []).map((param: any) => {
+               if (param.name === 'macroSeedDate' && state.parameters.macroPolicy !== 'provider-daily') return null;
+               if (param.name === 'quantityStep' && state.parameters.target1Booking !== 'half') return null;
                // Conditional visibility checks
                if (param.name === 'trendFilterInterval' && !state.parameters.useTrendFilter) {
                  return null;
