@@ -128,3 +128,14 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Local AmiBroker references and backtest exports
+/docs/cqs-indicators.txt
+/docs/cqs-strategy-code.txt
+/docs/preset-code.txt
+/docs/CQS-1M.csv
+/docs/cqs-afl-backtest-report.html
+/docs/cqs-backtest-nifty-1jan2025-1dec2025.html
+/docs/preset-trades.html
+/docs/backtest-oct-week.html
+/docs/*:Zone.Identifier
