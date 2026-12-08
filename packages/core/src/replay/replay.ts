@@ -65,7 +65,8 @@ export function runReplay<T>(source: BarSeries, strategy: ReplayStrategy<T>, req
   const totalSlippage = ledger.fills.reduce((sum, fill) => sum + fill.slippage, 0);
   const finalEquity = lastPrice ? ledger.equity(lastPrice) : settings.initialCapital;
   return {
-    executionPolicy: settings.quantityStep === undefined ? 'next-open-protective-stop-v1' : 'next-open-protective-stop-partials-v2',
+    executionPolicy: settings.protectiveStopMode === 'strategy-close' ? 'next-open-strategy-close-stop'
+      : settings.quantityStep === undefined ? 'next-open-protective-stop-v1' : 'next-open-protective-stop-partials-v2',
     strategy: strategy.name, settings,
     status: complete ? 'complete' : 'incomplete', initialCapital: settings.initialCapital,
     finalCash: ledger.finalCash, finalEquity, netProfit: finalEquity - settings.initialCapital,

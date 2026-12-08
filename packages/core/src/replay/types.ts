@@ -50,6 +50,7 @@ export interface ReplaySession {
 }
 
 export interface ReplaySettings {
+  readonly protectiveStopMode?: 'intrabar' | 'strategy-close';
   /** Required for partial reductions; all quantities must be aligned to this step. */
   readonly quantityStep?: number;
   readonly initialCapital: number;
@@ -104,7 +105,7 @@ export interface ReplayOrderEvent {
 }
 
 export interface ReplayReport<PositionData> {
-  readonly executionPolicy: 'next-open-protective-stop-v1' | 'next-open-protective-stop-partials-v2';
+  readonly executionPolicy: 'next-open-protective-stop-v1' | 'next-open-protective-stop-partials-v2' | 'next-open-strategy-close-stop';
   readonly strategy: string;
   readonly settings: ReplaySettings;
   readonly status: 'complete' | 'incomplete';

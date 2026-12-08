@@ -67,17 +67,20 @@
   /* High density performance metrics grid directly on page background */
   .metrics-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
     gap: 0.75rem;
 
     .metric-card {
       border: 1px solid hsl(var(--border));
       background: hsl(var(--card));
-      padding: 0.85rem 1rem;
+      padding: 0.65rem 0.75rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       min-height: 84px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
 
       .metric-label {
         font-size: 0.78rem;
@@ -89,33 +92,35 @@
       }
 
       .metric-row {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        width: 100%;
+        display: grid;
+        gap: 0.2rem;
+        min-width: 0;
         margin-top: auto;
       }
 
       .metric-value {
-        font-size: 1.5rem;
+        font-size: 1.3rem;
         font-weight: 600;
         color: hsl(var(--foreground));
-        line-height: 1;
+        line-height: 1.15;
 
-        &.positive {
-          color: var(--color-profit);
-        }
-
-        &.negative {
-          color: var(--color-loss);
+        &--amount {
+          font-size: 1.05rem;
         }
       }
 
       .metric-detail {
-        font-size: 0.72rem;
+        font-size: 0.7rem;
         color: hsl(var(--muted-foreground));
-        font-weight: 400;
-        line-height: 1;
+        line-height: 1.25;
+      }
+
+      .positive {
+        color: var(--color-profit);
+      }
+
+      .negative {
+        color: var(--color-loss);
       }
     }
   }

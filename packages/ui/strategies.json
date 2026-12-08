@@ -755,8 +755,136 @@
     {
       "id": "cqs",
       "name": "CQS",
-      "description": "NIFTY multi-timeframe point-model research with confirmed trends. Select a price policy and optional half booking at T1 (requires provider-daily and at least two quantity steps).",
+      "description": "NIFTY intraday backtest with eight AFL presets, confirmed two-minute entries, and a 15:20 IST square-off.",
       "parameters": [
+        {
+          "name": "aflTradeMode",
+          "type": "select",
+          "default": "setups",
+          "options": [
+            "setups",
+            "direct"
+          ],
+          "description": "AFL execution mode"
+        },
+        {
+          "name": "aflUsePresets",
+          "type": "boolean",
+          "default": true,
+          "description": "Apply the eight AFL setup presets"
+        },
+        {
+          "name": "aflGatingMode",
+          "type": "select",
+          "default": "manual",
+          "options": [
+            "manual",
+            "optimizer"
+          ],
+          "description": "AFL market gate"
+        },
+        {
+          "name": "aflWeeklySubtrends",
+          "type": "string",
+          "default": "0",
+          "description": "Weekly subtrend codes (1–6, 0 for any)"
+        },
+        {
+          "name": "aflWeeklyLocations",
+          "type": "string",
+          "default": "0",
+          "description": "Weekly location codes (1–4, 0 for any)"
+        },
+        {
+          "name": "aflWeeklyFlow",
+          "type": "select",
+          "default": "0",
+          "options": [
+            "0",
+            "1",
+            "-1"
+          ],
+          "description": "Weekly flow (0 for any)"
+        },
+        {
+          "name": "aflDailySubtrends",
+          "type": "string",
+          "default": "0",
+          "description": "Daily subtrend codes (1–6, 0 for any)"
+        },
+        {
+          "name": "aflDailyLocations",
+          "type": "string",
+          "default": "0",
+          "description": "Daily location codes (1–4, 0 for any)"
+        },
+        {
+          "name": "aflDailyFlow",
+          "type": "select",
+          "default": "0",
+          "options": [
+            "0",
+            "1",
+            "-1"
+          ],
+          "description": "Daily flow (0 for any)"
+        },
+        {
+          "name": "aflHourlySubtrends",
+          "type": "string",
+          "default": "0",
+          "description": "Hourly subtrend codes (1–6, 0 for any)"
+        },
+        {
+          "name": "aflHourlyLocations",
+          "type": "string",
+          "default": "0",
+          "description": "Hourly location codes (1–4, 0 for any)"
+        },
+        {
+          "name": "aflHourlyFlow",
+          "type": "select",
+          "default": "0",
+          "options": [
+            "0",
+            "1",
+            "-1"
+          ],
+          "description": "Hourly flow (0 for any)"
+        },
+        {
+          "name": "aflSetup",
+          "type": "select",
+          "default": "all",
+          "options": [
+            "all",
+            "1",
+            "2",
+            "3",
+            "4",
+            "-1",
+            "-2",
+            "-3",
+            "-4"
+          ],
+          "description": "AFL setup"
+        },
+        {
+          "name": "aflBufferPoints",
+          "type": "number",
+          "default": 20,
+          "min": 15,
+          "max": 25,
+          "description": "AFL fixed stop and trailing step (points)"
+        },
+        {
+          "name": "aflZoneTolerance",
+          "type": "number",
+          "default": 20,
+          "min": 5,
+          "max": 30,
+          "description": "AFL daily probe tolerance (points)"
+        },
         {
           "name": "historySource",
           "type": "select",
@@ -768,16 +896,6 @@
             "cache"
           ],
           "description": "History source (Kite for archived ranges)"
-        },
-        {
-          "name": "entryTrigger",
-          "type": "select",
-          "default": "persistent",
-          "options": [
-            "persistent",
-            "setup-edge"
-          ],
-          "description": "Entry trigger (setup-edge experiment requires provider-daily)"
         },
         {
           "name": "macroPolicy",
@@ -794,23 +912,6 @@
           "type": "string",
           "default": "2026-01-01",
           "description": "Fixed macro seed date (YYYY-MM-DD; keep identical across comparisons)"
-        },
-        {
-          "name": "target1Booking",
-          "type": "select",
-          "default": "none",
-          "options": [
-            "none",
-            "half"
-          ],
-          "description": "Target 1 booking (half requires provider-daily)"
-        },
-        {
-          "name": "quantityStep",
-          "type": "number",
-          "default": 1,
-          "min": 0.000001,
-          "description": "Quantity step (model units; half booking needs at least two steps)"
         },
         {
           "name": "direction",
@@ -856,34 +957,6 @@
           "description": "Assumed cost per unit",
           "type": "number",
           "default": 0,
-          "min": 0
-        },
-        {
-          "name": "stopBufferPoints",
-          "description": "Stop buffer (points)",
-          "type": "number",
-          "default": 15,
-          "min": 0
-        },
-        {
-          "name": "touchTolerancePoints",
-          "description": "Level touch tolerance (points)",
-          "type": "number",
-          "default": 10,
-          "min": 0
-        },
-        {
-          "name": "minimumBreakoutRoomPoints",
-          "description": "Minimum breakout room (points)",
-          "type": "number",
-          "default": 25,
-          "min": 0
-        },
-        {
-          "name": "trailingActivationPoints",
-          "description": "Trailing activation distance (points)",
-          "type": "number",
-          "default": 20,
           "min": 0
         }
       ],

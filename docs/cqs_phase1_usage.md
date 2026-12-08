@@ -1,4 +1,6 @@
-# Running CQS phase one
+# Historical CQS Phase 1 notes
+
+Phase 1 is archived on the `cqs-phase-1` branch. See the [current AFL guide](cqs_afl_usage.md) for the strategy on `main`.
 
 Variant: `cqs-v1-no-partials-confirmed`. NIFTY underlying-point research; not an option-premium or futures-margin backtest. Quantity 1 means an assumed INR 1 change in model equity per index point. Fees and slippage are assumptions, not a verified broker tariff.
 

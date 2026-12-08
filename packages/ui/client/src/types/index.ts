@@ -33,12 +33,10 @@ export interface BacktestRequest {
 export interface BacktestResponse {
   research?: {
     variant: string;
-    entryTriggerPolicy?: 'persistent' | 'setup-edge';
-    suppressedEntryDecisions?: number;
+    strategyVariant?: 'afl-presets';
     macroPolicy?: { basis: string; seedDate?: string };
     dailyPriceBasis?: string;
     macroAvailability?: string;
-    partialExitPolicy?: { target1Fraction: number; quantityStep: number; rounding: string; execution: string } | null;
     executionPolicy: string;
     instrumentModel: string;
     provenance?: { source: string; archive?: { minuteCacheHits: number; fetchedMinuteDates: number } };
@@ -51,7 +49,6 @@ export interface BacktestResponse {
     returns: number;
     returnsPercentage: number;
     numberOfTrades: number;
-    partialExitFills?: number;
     numberOfWinningTrades: number;
     numberOfLosingTrades: number;
     winningRate: number;

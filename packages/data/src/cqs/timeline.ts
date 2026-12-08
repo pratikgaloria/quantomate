@@ -1,18 +1,8 @@
 import { Bar } from '@quantomate/core';
-import { calculateCQSState, CQSState } from '@quantomate/library';
 
 export interface FrameObservation {
   readonly bar: Bar;
   readonly availableAt: number;
-  readonly state?: CQSState;
-}
-
-export function buildConfirmedTimeline(candles: readonly { bar: Bar; availableAt: number }[]): FrameObservation[] {
-  let state: CQSState | undefined;
-  return candles.map((candle, index) => {
-    if (index > 0) state = calculateCQSState(candles[index - 1].bar, candle.bar, state);
-    return { ...candle, state };
-  });
 }
 
 export function latestAvailable(timeline: readonly FrameObservation[], timestamp: number): FrameObservation | undefined {

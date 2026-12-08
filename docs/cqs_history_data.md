@@ -52,7 +52,7 @@ npm run backtest:cqs -- --history-source cache \
   --output /tmp/cqs-long-cached.json
 ```
 
-Import a verified dataset in the [existing CQS input format](cqs_phase1_usage.md#imported-dataset-shape):
+Import a verified dataset in the [existing CQS input format](cqs_afl_usage.md#imported-dataset-shape):
 
 ```bash
 npm run history:import -- --input verified-data.json --source import

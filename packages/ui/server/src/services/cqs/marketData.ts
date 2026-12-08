@@ -21,7 +21,7 @@ export async function fetchCQSMarketData(symbol: string, startDate: string, endD
   macroPolicy: CQSMacroPolicy = { basis: 'baseline-mixed' }): Promise<CQSDataSet> {
   validateCQSDateRange(startDate, endDate);
   if (!['auto', 'kite', 'yahoo', 'cache'].includes(selection)) throw new Error('CQS history source must be auto, kite, yahoo or cache');
-  if (!['^NSEI', 'NIFTY 50', 'NIFTY50', 'NSEI'].includes(symbol.trim().toUpperCase())) throw new Error('CQS phase one supports NIFTY 50 (^NSEI) underlying research');
+  if (!['^NSEI', 'NIFTY 50', 'NIFTY50', 'NSEI'].includes(symbol.trim().toUpperCase())) throw new Error('CQS supports NIFTY 50 (^NSEI) underlying research');
   const dependencies = createCQSHistoryAccess();
   return loadCQSHistory('^NSEI', startDate, endDate, selection, { ...dependencies, archiveKey: dependencies.archive.directory }, macroPolicy);
 }

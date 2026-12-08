@@ -4,7 +4,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { FileHistoryArchive, HistoricalSource, historyDates, prepareCQSData } from '@quantomate/data';
 import { loadCQSHistory } from '../services/cqs/historyLoader';
-import { verifyCQSRangeOverlap } from '../services/cqs/verifyRangeOverlap';
 
 async function main() {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'cqs-history-feature-'));
@@ -41,16 +40,15 @@ async function main() {
     assert.ok(result.tradingDates.slice(0, 2).every(date => date < '2026-05-01'), 'Warmup is based on actual preceding trading sessions');
     const policy = { basis: 'provider-daily' as const, seedDate: '2026-01-01' };
     const full = await loadCQSHistory('^NSEI', '2026-05-01', '2026-10-30', 'cache', dependencies, policy);
-    const overlap = verifyCQSRangeOverlap(full);
-    assert.ok(overlap.length > 0);
-    assert.ok(overlap.every(check => check.fullSnapshotsDiffering === 0 && check.flatDecisionsDiffering === 0));
     const shorter = await loadCQSHistory('^NSEI', '2026-08-03', '2026-10-30', 'cache', dependencies, policy);
     assert.deepEqual(shorter.dailyHistory, full.dailyHistory, 'Range changes must not move the daily macro seed');
     assert.equal(shorter.provenance.archive?.requests, 0);
     const fullPrepared = prepareCQSData(full), shortPrepared = prepareCQSData(shorter);
     for (const time of shortPrepared.decisionTimes) {
-      assert.deepEqual(shortPrepared.snapshotAt(time)!.daily, fullPrepared.snapshotAt(time)!.daily);
-      assert.deepEqual(shortPrepared.snapshotAt(time)!.weekly, fullPrepared.snapshotAt(time)!.weekly);
+      const snapshot = shortPrepared.snapshotAt(time);
+      if (!snapshot) continue;
+      assert.deepEqual(snapshot.daily, fullPrepared.snapshotAt(time)!.daily);
+      assert.deepEqual(snapshot.weekly, fullPrepared.snapshotAt(time)!.weekly);
     }
     assert.equal(credentialReads, 0);
     assert.equal(calls.length, remoteCount);

@@ -1,8 +1,5 @@
 import { CQSMacroPolicy } from '@quantomate/data';
 
-export const CQS_PROVIDER_DAILY_VARIANT = 'cqs-v2-no-partials-provider-daily';
-export const CQS_PARTIAL_EXIT_VARIANT = 'cqs-v3-half-t1-provider-daily';
-
 export function resolveCQSMacroPolicy(basis: string = 'baseline-mixed', seedDate?: string): CQSMacroPolicy {
   if (basis === 'baseline-mixed') return { basis };
   if (basis !== 'provider-daily') throw new Error('CQS macro policy must be baseline-mixed or provider-daily');

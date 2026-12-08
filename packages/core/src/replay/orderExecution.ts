@@ -63,7 +63,7 @@ export class ReplayExecution<T> {
         this.event(order.id, bar.timestamp, 'exit', 'cancelled', 'no-position');
         return;
       }
-      const beyondStop = position.protectiveStop !== undefined &&
+      const beyondStop = this.settings.protectiveStopMode !== 'strategy-close' && position.protectiveStop !== undefined &&
         (position.direction === 'long' ? bar.open <= position.protectiveStop : bar.open >= position.protectiveStop);
       if (order.intent.action === 'reduce') {
         if (beyondStop) {
@@ -97,6 +97,7 @@ export class ReplayExecution<T> {
   }
 
   protect(bar: Bar): void {
+    if (this.settings.protectiveStopMode === 'strategy-close') return;
     const position = this.ledger.position;
     if (!position || position.protectiveStop === undefined) return;
     const isLong = position.direction === 'long';

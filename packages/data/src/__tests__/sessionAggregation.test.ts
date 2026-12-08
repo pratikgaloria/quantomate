@@ -26,8 +26,8 @@ describe('Session-aware OHLC preparation for CQS', () => {
     }
     expect(new Date(session.openTime).toISOString()).toBe('2026-10-30T03:45:00.000Z');
     expect(new Date(session.hourly[0].endTime).toISOString()).toBe('2026-10-30T04:30:00.000Z');
-    expect(new Date(session.entryCutoffTime).toISOString()).toBe('2026-10-30T09:30:00.000Z');
-    expect(new Date(session.squareOffTime).toISOString()).toBe('2026-10-30T09:58:00.000Z');
+    expect(new Date(session.entryCutoffTime).toISOString()).toBe('2026-10-30T09:31:00.000Z');
+    expect(new Date(session.squareOffTime).toISOString()).toBe('2026-10-30T09:50:00.000Z');
     expect(() => createCQSSessionSchedule('2026-10-31')).toThrow('weekends');
     expect(() => createCQSSessionSchedule('2026-02-30')).toThrow('Invalid');
     expect(() => createCQSSessionSchedule('2026-10-30T00:00:00Z')).toThrow();

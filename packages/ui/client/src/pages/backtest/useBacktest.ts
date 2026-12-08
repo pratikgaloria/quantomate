@@ -115,6 +115,10 @@ export function useBacktest() {
         stock: { symbol, startDate, endDate, interval },
       };
       const response = await axios.post<BacktestResponse>("/api/backtest", req);
+      if (req.strategyId === 'cqs' && response.data.research?.strategyVariant !== 'afl-presets') {
+        setError('The API returned an older CQS strategy. Restart Quantomate with the current code, then rerun.');
+        return;
+      }
       setResult(response.data);
     } catch (err: any) {
       setError(

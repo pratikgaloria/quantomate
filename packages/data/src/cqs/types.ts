@@ -1,5 +1,5 @@
 import { Bar } from '@quantomate/core';
-import { CQSSessionSchedule, CQSSnapshot } from '@quantomate/library';
+import { CQSAflSnapshot, CQSSessionSchedule } from '@quantomate/library';
 
 export interface CQSDailyHistory {
   readonly sessionDate: string;
@@ -32,5 +32,5 @@ export interface PreparedCQSData {
   readonly minuteBars: readonly Bar[];
   readonly decisionTimes: readonly number[];
   readonly dailyReconciliation: readonly { sessionId: string; maximumPriceDifference: number }[];
-  snapshotAt(timestamp: number): CQSSnapshot | undefined;
+  snapshotAt(timestamp: number): Omit<CQSAflSnapshot, 'zoneTolerance'> | undefined;
 }

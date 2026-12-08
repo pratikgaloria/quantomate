@@ -51,17 +51,6 @@ export const TradeList: FC<TradeListProps> = ({ trades, initialCapital, periodRa
     }
   };
 
-  const getExitReasonClass = (reason: string) => {
-    switch (reason) {
-      case 'stop-loss':
-        return 'exit-reason-stop-loss';
-      case 'take-profit':
-        return 'exit-reason-take-profit';
-      default:
-        return 'exit-reason-strategy';
-    }
-  };
-
   return (
     <Card title="Trade History" className="trade-list">
       <div className="trades-card-content">
@@ -75,19 +64,21 @@ export const TradeList: FC<TradeListProps> = ({ trades, initialCapital, periodRa
                   <th>#</th>
                   <th>Period</th>
                   <th>Price</th>
-                  <th>Direction</th>
+                  <th>Side</th>
                   <th>P&L</th>
                   <th>P&L (%)</th>
-                  <th>Cumulative Value</th>
-                  <th>Exit Reason</th>
+                  <th title="Cumulative value">Balance</th>
+                  <th>Exit</th>
                 </tr>
               </thead>
               <tbody>
-                {positions.map((position, index) => {
+                {positions.map(position => {
                   const isSelected = selectedTrade && selectedTrade.id === position.id;
+                  const entryDay = formatCustomDate(position.entryDate);
+                  const exitDay = formatCustomDate(position.exitDate);
                   return (
                     <tr
-                      key={index}
+                      key={position.id}
                       className={isSelected ? 'selected-row' : ''}
                       onClick={() => {
                         if (isSelected) {
@@ -101,19 +92,15 @@ export const TradeList: FC<TradeListProps> = ({ trades, initialCapital, periodRa
                     <td>#{position.id}</td>
                     <td title={`${formatFullDate(position.entryDate)} - ${formatFullDate(position.exitDate)}`}>
                       {periodRange === 'yesterday'
-                        ? `${formatTime(position.entryDate)} - ${formatTime(position.exitDate)}`
-                        : `${formatCustomDate(position.entryDate)} - ${formatCustomDate(position.exitDate)}`
+                        ? `${formatTime(position.entryDate)}–${formatTime(position.exitDate)}`
+                        : entryDay === exitDay ? entryDay : `${entryDay}–${exitDay}`
                       }
                     </td>
                     <td title={position.exitLegs.map(leg => `${formatFullDate(leg.date)}: ${leg.shares ?? position.quantity} @ ${leg.tradedValue.toFixed(2)}; ${leg.reason ?? leg.exitReason ?? 'exit'}`).join('\n')}>
-                      {position.entryPrice.toFixed(2)} - {position.exitPrice.toFixed(2)}
+                      {position.entryPrice.toFixed(2)}–{position.exitPrice.toFixed(2)}
                       {position.exitLegs.length > 1 && <small> (avg; {position.exitLegs.length} exits)</small>}
                     </td>
-                    <td>
-                      <span className={`direction-label ${position.isShort ? 'short' : 'long'}`}>
-                        {position.isShort ? 'Short' : 'Long'}
-                      </span>
-                    </td>
+                    <td>{position.isShort ? 'Short' : 'Long'}</td>
                     <td className={position.profitLoss >= 0 ? 'profit' : 'loss'}>
                       {formatBacktestAmount(position.profitLoss, currency)}
                     </td>
@@ -123,11 +110,7 @@ export const TradeList: FC<TradeListProps> = ({ trades, initialCapital, periodRa
                     <td>
                       {formatBacktestAmount(position.cumulativeValue, currency)}
                     </td>
-                    <td>
-                      <span className={`exit-reason ${getExitReasonClass(position.exitReason)}`}>
-                        {getExitReasonLabel(position.exitReason)}
-                      </span>
-                    </td>
+                    <td>{getExitReasonLabel(position.exitReason)}</td>
                   </tr>
                 );
                 })}

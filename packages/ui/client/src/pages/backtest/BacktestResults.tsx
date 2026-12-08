@@ -33,16 +33,12 @@ export function BacktestResults({ state }: BacktestResultsProps) {
             <div className="zero-trades-tip" role="note">
               <div>
                 <strong>CQS research:</strong> underlying-point research with assumed costs and slippage.
-                {state.result.research.partialExitPolicy
-                  ? ` Target 1 requests half booking with quantity step ${state.result.research.partialExitPolicy.quantityStep}; ${state.result.report.partialExitFills ?? 0} partial fills executed (circles on the price chart).`
-                  : ' Target 1 tightens the stop without selling half the position.'} No option premium or futures margin is modeled.
+                {' '}Preset signals use completed two-minute candles. Stops use one-minute closes, with next-open fills and a 15:20 IST square-off.
                 <br />
                 Coverage: {state.result.research.coverage.firstSession} to {state.result.research.coverage.lastSession} ·
                 {' '}{state.result.research.coverage.sessions} sessions. Decisions use exchange time (Asia/Kolkata);
                 chart times follow your browser. Monetary amounts assume ₹1 per point per unit.
                 <br />Variant: {state.result.research.variant}.
-                {state.result.research.entryTriggerPolicy === 'setup-edge' && <><br />Entries require a newly valid setup;
-                  {' '}{state.result.research.suppressedEntryDecisions ?? 0} persistent-signal decisions skipped.</>}
                 {state.result.research.dailyPriceBasis && <><br />Daily/weekly prices: {state.result.research.dailyPriceBasis}.</>}
                 {state.result.research.macroPolicy?.seedDate && <> Fixed macro seed: {state.result.research.macroPolicy.seedDate}.</>}
                 {state.result.research.macroAvailability && <><br />Availability: {state.result.research.macroAvailability}.</>}

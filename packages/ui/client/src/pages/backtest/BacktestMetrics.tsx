@@ -29,23 +29,23 @@ export function BacktestMetrics({ result }: BacktestMetricsProps) {
       <div className="metric-card">
         <span className="metric-label">Win / Loss Contribution</span>
         <div className="metric-row">
-          <span className="metric-value positive text-sm font-semibold" style={{ fontSize: '1.2rem' }}>
+          <span className="metric-value metric-value--amount positive">
             {formattedWin}
           </span>
-          <span className="metric-detail negative font-semibold" style={{ fontSize: '0.9rem', color: 'var(--color-loss)' }}>
+          <span className="metric-detail negative">
             {formattedLoss}
           </span>
         </div>
       </div>
 
       <div className="metric-card">
-        <span className="metric-label">Capital (Req / End)</span>
+        <span className="metric-label">Capital (Start / End)</span>
         <div className="metric-row">
-          <span className="metric-value">
+          <span className="metric-value metric-value--amount">
             {money(r.initialCapital)}
           </span>
           <span className="metric-detail">
-            / {money(r.finalCapital)}
+            {money(r.finalCapital)}
           </span>
         </div>
       </div>
@@ -57,7 +57,7 @@ export function BacktestMetrics({ result }: BacktestMetricsProps) {
             {money(r.totalCommissions + r.totalSlippage)}
           </span>
           <span className="metric-detail">
-            Comm: {money(r.totalCommissions)} | Slip: {money(r.totalSlippage)}
+            Comm. {money(r.totalCommissions)} · Slip. {money(r.totalSlippage)}
           </span>
         </div>
       </div>

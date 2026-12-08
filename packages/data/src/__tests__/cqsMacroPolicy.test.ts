@@ -1,7 +1,7 @@
 import { createCQSSessionSchedule } from '@quantomate/library';
 import { CQSDailyHistory } from '../cqs/types';
 import { prepareMacroHistory } from '../cqs/macroHistory';
-import { buildConfirmedTimeline, latestAvailable } from '../cqs/timeline';
+import { latestAvailable } from '../cqs/timeline';
 
 const dates: string[] = [];
 for (let time = Date.parse('2026-01-01'); time <= Date.parse('2026-02-10'); time += 86_400_000) {
@@ -18,7 +18,7 @@ const at = (date: string, time = '09:15') => Date.parse(`${date}T${time}:00+05:3
 describe('Published daily/weekly policy and fixed macro seeding', () => {
   test('releases only at the next observed session open, including holidays and a Sunday session', () => {
     const macro = prepareMacroHistory(history, policy, calendar);
-    const daily = buildConfirmedTimeline(macro.daily), weekly = buildConfirmedTimeline(macro.weekly);
+    const daily = macro.daily, weekly = macro.weekly;
     expect(latestAvailable(daily, at('2026-01-23', '15:30'))!.bar.timestamp).toBe(at('2026-01-22'));
     expect(latestAvailable(daily, at('2026-01-27'))!.bar.timestamp).toBe(at('2026-01-23'));
     const previousWeek = macro.weekly.find(candle => candle.bar.timestamp === at('2026-01-19'))!;
@@ -39,7 +39,7 @@ describe('Published daily/weekly policy and fixed macro seeding', () => {
     const prefix = prepareMacroHistory(prefixHistory, policy, { ...calendar, endDate: cutoff, tradingDates: dates.filter(date => date <= cutoff) });
     for (const time of [at('2026-01-23', '15:30'), at('2026-01-27'), at('2026-02-02', '10:00')]) {
       for (const frame of ['daily', 'weekly'] as const) {
-        expect(latestAvailable(buildConfirmedTimeline(prefix[frame]), time)).toEqual(latestAvailable(buildConfirmedTimeline(full[frame]), time));
+        expect(latestAvailable(prefix[frame], time)).toEqual(latestAvailable(full[frame], time));
       }
     }
     expect(() => prepareMacroHistory(history.slice(1), policy, calendar)).toThrow('exactly match');
